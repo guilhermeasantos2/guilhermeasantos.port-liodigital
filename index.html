@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WILLL — Guilherme A. Santos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Topo -->
+  <header class="topbar">
+    <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="language_label">
+      <button class="lang-btn active" data-lang="pt">PT</button>
+      <span>/</span>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <nav class="top-nav" aria-label="Secções principais" data-i18n-aria-label="nav_label">
+      <button class="nav-item active" data-view="projetos">
+        <span data-i18n="nav_projects">Projetos</span>
+      </button>
+      <button class="nav-item" data-view="outros-projetos">
+        <span data-i18n="nav_other_projects">Outros Projetos</span>
+      </button>
+      <button class="nav-item" data-view="sobre">
+        <span data-i18n="nav_about">Sobre</span>
+      </button>
+      <button class="nav-item" data-view="contacto">
+        <span data-i18n="nav_contact">Contacto</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="workspace" id="top">
+    <!-- Menu lateral esquerdo -->
+    <aside class="sidebar">
+      <div class="artist-id">
+        <p class="artist-name">Guilherme A. Santos</p>
+        <p class="artist-role" data-i18n="artist_role">Artista Multidisciplinar</p>
+      </div>
+    </aside>
+
+    <!-- Área central -->
+    <main class="stage">
+      <!-- Projetos -->
+      <section class="view active" id="view-projetos">
+        <div class="projects-split" id="projects-split">
+          <div class="scroll-hint" aria-hidden="true">
+            <div class="scroll-hint-motion">
+              <span data-i18n="scroll_hint">scroll para rodar</span>
+              <span class="scroll-hint-arrow">↓</span>
+            </div>
+          </div>
+          <article class="featured-project">
+            <div class="project-media-frame">
+              <model-viewer
+                id="active-project-model"
+                src="assets/sub-consciente.glb"
+                alt="Modelo 3D do projeto sub.consciente"
+                data-i18n-alt="model_alt"
+                auto-rotate
+                disable-zoom
+                interaction-prompt="none"
+                loading="eager"
+                tabindex="-1"
+              ></model-viewer>
+              <img
+                id="active-project-img"
+                src="assets/willl-logo.png"
+                alt="WILLL"
+                hidden
+              />
+            </div>
+
+            <div class="project-copy">
+              <h1 class="project-title" id="active-title">sub.consciente</h1>
+              <p class="project-year" id="active-year">(2026)</p>
+              <button class="ver-projeto-btn" id="open-detail">
+                <span data-i18n="see_project">ver projeto</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="project-summary" id="active-summary">instalação multimédia</p>
+            </div>
+          </article>
+
+          <aside class="side-project-card" id="side-project-card" aria-hidden="true">
+            <div class="side-mini-media">
+              <model-viewer
+                id="side-project-model"
+                src="assets/sub-consciente.glb"
+                alt=""
+                auto-rotate
+                disable-zoom
+                interaction-prompt="none"
+                loading="lazy"
+                aria-hidden="true"
+                tabindex="-1"
+                hidden
+              ></model-viewer>
+              <img
+                id="side-project-img"
+                src="assets/willl-logo.png"
+                alt="WILLL"
+                aria-hidden="true"
+              />
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Outros Projetos" data-i18n-aria-label="other_projects_label">
+        <div class="other-projects-orbit" id="other-projects-orbit"></div>
+      </section>
+      <section class="view about-view" id="view-sobre" aria-label="Sobre" data-i18n-aria-label="nav_about">
+        <div class="about-content">
+          <div class="about-copy">
+            <p>
+              <strong>Guilherme A. Santos</strong>,
+              <span data-i18n="about_alias">ou</span>
+              <strong>WILLL</strong>,
+              <span data-i18n="about_intro_rest">é um artista multidisciplinar de 18 anos que atua entre a música e as artes visuais, desenvolvendo um trabalho que cruza arte multimédia com expressão conceptual.</span>
+            </p>
+            <p data-i18n="about_visuals">Nas artes visuais, a sua produção caracteriza-se por uma exploração constante da identidade, existência e da intuição - "sub.consciente" (2026). Já na música (WILLL), o seu trabalho assume uma abordagem mais livre e pessoal, funcionando como um espaço de expressão emocional. Já atuou em diversos palcos - Feira de São Mateus (Viseu), Sons à Solta (Parque Aquilino Ribeiro), Semana das Artes (Escola Secundária Alves Martins), entre outros.</p>
+            <p data-i18n="about_education">O artista concluiu o ensino obrigatório na Escola Secundária Alves Martins, onde ingressou no curso de Artes Visuais. Atualmente, frequenta a licenciatura de Arte Multimédia na Faculdade de Belas-Artes de Lisboa.</p>
+          </div>
+          <p class="about-copyright" data-i18n="about_copyright">© 2026 Guilherme A. Santos</p>
+        </div>
+      </section>
+      <section class="view contact-view" id="view-contacto" aria-label="Contacto" data-i18n-aria-label="nav_contact">
+        <div class="contact-layout">
+          <h1 class="contact-title">
+            <span data-i18n="contact_press">Imprensa</span>
+            <span aria-hidden="true">↗</span>
+          </h1>
+          <div class="contact-details">
+            <div class="press-controls">
+              <button type="button" class="press-control" id="press-previous" aria-controls="press-articles" data-i18n-aria-label="press_previous" disabled>
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" class="press-control" id="press-next" aria-controls="press-articles" data-i18n-aria-label="press_next">
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+            <div class="press-articles" id="press-articles" role="region" tabindex="0" aria-label="Artigos de imprensa" data-i18n-aria-label="press_articles_label">
+              <article class="press-article">
+                <p class="press-outlet">
+                  <a href="https://www.facebook.com/municipioviseu/posts/𝐄́-𝐡𝐨𝐣𝐞o-sons-à-solta-chega-ao-palco-da-feira-de-são-mateus-a-partir-das-22-hora/1457645343075741/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
+                  <span aria-hidden="true">|</span>
+                  <span data-i18n="press_publication">Publicação</span>
+                </p>
+                <p class="press-date"><time datetime="2026-08-12">12/08/2026</time></p>
+                <p class="press-article-title" data-i18n="press_municipality_title">Concerto Feira de São Mateus (WILLL)</p>
+              </article>
+              <article class="press-article">
+                <p class="press-outlet">
+                  <a href="https://www.facebook.com/municipioviseu/posts/𝑺𝒆𝒍𝒆𝒄𝒊𝒐𝒏𝒂𝒅𝒐𝒔-𝒅𝒐-𝑺𝒐𝒏𝒔-𝒂̀-𝑺𝒐𝒍𝒕𝒂-𝒏𝒂-𝑭𝒆𝒊𝒓𝒂-𝒅𝒆-𝑺𝒂̃𝒐-𝑴𝒂𝒕𝒆𝒖𝒔-o-palco-da-feira-de-são-ma/1456004416573167/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
+                  <span aria-hidden="true">|</span>
+                  <span data-i18n="press_publication">Publicação</span>
+                </p>
+                <p class="press-date"><time datetime="2026-08-10">10/08/2026</time></p>
+                <p class="press-article-title" data-i18n="press_sons_selections_title">Selecionados do concurso "Sons à Solta" (WILLL)</p>
+              </article>
+              <article class="press-article">
+                <p class="press-outlet">
+                  <a href="https://www.calameo.com/read/0061439009b249ae6cef6" target="_blank" rel="noopener noreferrer">Jornal Entre Nós</a>
+                  <span aria-hidden="true">|</span>
+                  <span data-i18n="press_report">Reportagem</span>
+                </p>
+                <p class="press-date"><time datetime="2026-06-06">06/06/2026</time></p>
+                <p class="press-article-title" data-i18n="press_journal_title">Instalação sub.consciente</p>
+              </article>
+              <article class="press-article">
+                <p class="press-outlet">
+                  <a href="https://viseunow.pt/aluno-da-escola-secundaria-alves-martins-em-viseu-apresenta-instalacao-artistica-sobre-o-subconsciente/" target="_blank" rel="noopener noreferrer">viseunow</a>
+                  <span aria-hidden="true">|</span>
+                  <span data-i18n="press_news">notícia</span>
+                </p>
+                <p class="press-date"><time datetime="2026-05-23">23/05/2026</time></p>
+                <p class="press-article-title" data-i18n="press_viseunow_title">Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente</p>
+              </article>
+            </div>
+            <div class="press-scrollbar" id="press-scrollbar" role="scrollbar" tabindex="0" aria-controls="press-articles" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll dos artigos" data-i18n-aria-label="press_scroll_label" hidden>
+              <span class="press-scrollbar-thumb"></span>
+            </div>
+            <a class="contact-email" href="mailto:guilhermeeaass@gmail.com">guilhermeeaass@gmail.com</a>
+          </div>
+        </div>
+      </section>
+      <section class="view project-detail-view" id="view-project-detail" aria-labelledby="detail-title">
+        <button type="button" class="detail-back" id="back-to-projects" data-i18n="back_to_projects">
+          ← voltar a projetos
+        </button>
+        <div class="detail-content">
+          <p class="detail-tag" id="detail-tag" data-i18n="sub_project_type">instalação multimédia</p>
+          <h1 class="detail-title" id="detail-title" tabindex="-1"></h1>
+          <p class="detail-year" id="detail-year"></p>
+          <div class="other-project-detail" id="other-project-detail" hidden>
+            <div class="project-gallery other-project-gallery" aria-label="Fotografias de fotografia analógica em Lisboa" data-i18n-aria-label="other_gallery_label">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 1" data-i18n-aria-label="gallery_button_1">
+                <img src="assets/fotografia-analogica-032.png" alt="Edifícios vistos por trás de um corrimão" data-i18n-alt="other_gallery_alt_1" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 2" data-i18n-aria-label="gallery_button_2">
+                <img src="assets/fotografia-analogica-031.png" alt="Reflexo num espelho numa divisão escura" data-i18n-alt="other_gallery_alt_2" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 3" data-i18n-aria-label="gallery_button_3">
+                <img src="assets/fotografia-analogica-021.png" alt="Fachada ornamentada de um edifício em Lisboa" data-i18n-alt="other_gallery_alt_3" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 4" data-i18n-aria-label="gallery_button_4">
+                <img src="assets/fotografia-analogica-018.png" alt="Pessoa junto a um candeeiro e a uma palmeira numa praça" data-i18n-alt="other_gallery_alt_4" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 5" data-i18n-aria-label="gallery_button_5">
+                <img src="assets/fotografia-analogica-014.png" alt="Elétrico a atravessar uma rua de Lisboa" data-i18n-alt="other_gallery_alt_5" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 6" data-i18n-aria-label="gallery_button_6">
+                <img src="assets/fotografia-analogica-005.png" alt="Edifício residencial fotografado de baixo" data-i18n-alt="other_gallery_alt_6" loading="lazy" />
+              </button>
+            </div>
+          </div>
+          <aside class="other-project-meta" id="other-project-meta" hidden>
+            <div>
+              <p class="other-project-meta-label" data-i18n="other_project_location_label">Local</p>
+              <p class="other-project-meta-value" data-i18n="other_project_location">Lisboa</p>
+            </div>
+            <div>
+              <p class="other-project-meta-label" data-i18n="detail_author">Autoria</p>
+              <p class="other-project-meta-value" data-i18n="detail_author_name">Guilherme A. Santos</p>
+            </div>
+            <div>
+              <p class="other-project-meta-label" data-i18n="other_project_material_label">Matéria</p>
+              <p class="other-project-meta-value" data-i18n="other_project_material">Película 35mm</p>
+            </div>
+          </aside>
+          <div class="sub-project-details" id="sub-project-details" hidden>
+            <video
+              class="detail-video"
+              controls
+              preload="none"
+              playsinline
+              aria-label="Vídeo do projeto sub.consciente"
+              data-i18n-aria-label="video_label"
+            >
+              <source src="assets/sub-consciente-video.mp4" type="video/mp4" />
+              <span data-i18n="video_fallback">O teu navegador não suporta a reprodução de vídeo.</span>
+            </video>
+            <div class="detail-facts">
+              <p><strong data-i18n="detail_author">Autoria</strong> <span data-i18n="detail_author_name">Guilherme A. Santos</span></p>
+              <div class="detail-facts-row">
+                <p><strong data-i18n="detail_date">Data</strong> <span data-i18n="detail_date_value">25-29 de maio, das 8:30h às 17:30h</span></p>
+                <p><strong data-i18n="detail_location">Local</strong> <span data-i18n="detail_location_value">Auditório da ESAM, Viseu</span></p>
+              </div>
+              <p><strong data-i18n="detail_materials">Materiais</strong> <span data-i18n="detail_materials_value">Estrutura de madeira quadrada (2,5 m), tecido polyester, audiovisuais</span></p>
+            </div>
+            <figure class="detail-audio">
+              <audio controls preload="none">
+                <source src="assets/sub-consciente-audio.wav" type="audio/wav" />
+                <span data-i18n="audio_fallback">O teu navegador não suporta a reprodução de áudio.</span>
+              </audio>
+              <figcaption data-i18n="detail_sound">Som da Instalação</figcaption>
+            </figure>
+            <h2 class="detail-section-title" data-i18n="detail_description">Descrição</h2>
+            <div class="detail-description">
+              <p data-i18n="detail_description_1">Este objeto artístico, concebido como uma instalação, parte da exploração do subconsciente como espaço criador, anterior a qualquer consciência direta.</p>
+              <p data-i18n="detail_description_2">Na estrutura, é projetada uma videoarte que surge como representação visual de pensamentos não racionais através de formas não definidas, fragmentadas e granuladas, durante um processo criativo intuitivo.</p>
+              <p data-i18n="detail_description_3">O som acompanha essa dinâmica, refletindo a atividade mental nas camadas mais profundas da consciência, um fluxo contínuo de sonoridades ambiente interrompido por distorções, evocando a sensação de uma subconsciência em processo de construção criativa.</p>
+              <p data-i18n="detail_description_4">A obra propõe que é na ausência de um pensamento racional prevalente durante o processo artístico que é revelada, de forma mais autêntica, a identidade do artista.</p>
+            </div>
+            <div class="project-gallery" aria-label="Fotografias da instalação sub.consciente" data-i18n-aria-label="gallery_label">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 1" data-i18n-aria-label="gallery_button_1">
+                <img src="assets/sub-consciente-photo-01.jpeg" alt="Projeção azul sobre o tecido da instalação" data-i18n-alt="gallery_alt_1" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 2" data-i18n-aria-label="gallery_button_2">
+                <img src="assets/sub-consciente-photo-02.png" alt="Instalação projetada vista numa sala escura" data-i18n-alt="gallery_alt_2" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 3" data-i18n-aria-label="gallery_button_3">
+                <img src="assets/sub-consciente-photo-03.jpeg" alt="Projeção abstrata de cores na estrutura" data-i18n-alt="gallery_alt_3" loading="lazy" />
+              </button>
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 4" data-i18n-aria-label="gallery_button_4">
+                <img src="assets/sub-consciente-photo-04.jpeg" alt="Projetor utilizado na instalação" data-i18n-alt="gallery_alt_4" loading="lazy" />
+              </button>
+            </div>
+          </div>
+          <div class="detail-text" id="detail-text"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="lightbox" id="project-lightbox" aria-label="Galeria de fotografias" data-i18n-aria-label="lightbox_label">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar imagem" data-i18n-aria-label="lightbox_close">×</button>
+    <button type="button" class="lightbox-nav lightbox-previous" id="lightbox-previous" aria-label="Fotografia anterior" data-i18n-aria-label="gallery_previous">
+      <span aria-hidden="true">‹</span>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" alt="" />
+      <figcaption class="visually-hidden" id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Fotografia seguinte" data-i18n-aria-label="gallery_next">
+      <span aria-hidden="true">›</span>
+    </button>
+    <p class="lightbox-counter" id="lightbox-counter" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
