@@ -21,10 +21,10 @@
     </div>
     <nav class="top-nav" aria-label="Secções principais" data-i18n-aria-label="nav_label">
       <button class="nav-item active" data-view="projetos">
-        <span data-i18n="nav_projects">Projetos</span>
+        <span data-i18n="nav_projects">Obras</span>
       </button>
       <button class="nav-item" data-view="outros-projetos">
-        <span data-i18n="nav_other_projects">Outros Projetos</span>
+        <span data-i18n="nav_other_projects">Outras Obras</span>
       </button>
       <button class="nav-item" data-view="sobre">
         <span data-i18n="nav_about">Sobre</span>
@@ -46,7 +46,7 @@
 
     <!-- Área central -->
     <main class="stage">
-      <!-- Projetos -->
+      <!-- Obras -->
       <section class="view active" id="view-projetos">
         <div class="projects-split" id="projects-split">
           <div class="scroll-hint" aria-hidden="true">
@@ -60,7 +60,7 @@
               <model-viewer
                 id="active-project-model"
                 src="assets/sub-consciente.glb"
-                alt="Modelo 3D do projeto sub.consciente"
+                alt="Modelo 3D da obra sub.consciente"
                 data-i18n-alt="model_alt"
                 auto-rotate
                 disable-zoom
@@ -77,13 +77,13 @@
             </div>
 
             <div class="project-copy">
-              <h1 class="project-title" id="active-title">sub.consciente</h1>
               <p class="project-year" id="active-year">(2026)</p>
+              <h1 class="project-title" id="active-title">sub.consciente</h1>
+              <p class="project-summary" id="active-summary">instalação multimédia</p>
               <button class="ver-projeto-btn" id="open-detail">
-                <span data-i18n="see_project">ver projeto</span>
+                <span data-i18n="see_project">ver obra</span>
                 <span aria-hidden="true">→</span>
               </button>
-              <p class="project-summary" id="active-summary">instalação multimédia</p>
             </div>
           </article>
 
@@ -111,8 +111,22 @@
           </aside>
         </div>
       </section>
-      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Outros Projetos" data-i18n-aria-label="other_projects_label">
+      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Órbita de outras obras" data-i18n-aria-label="other_projects_label">
         <div class="other-projects-orbit" id="other-projects-orbit"></div>
+        <div class="other-project-year-badge" aria-live="polite">
+          <span id="other-project-year">2026</span>
+        </div>
+        <p class="other-projects-coming-soon" id="other-projects-coming-soon" data-i18n="other_projects_coming_soon" hidden>
+          Este espaço terá obras criadas em 2027
+        </p>
+        <div class="other-project-year-nav" role="group" aria-label="Navegação entre anos" data-i18n-aria-label="year_navigation_label">
+          <button type="button" class="other-project-year-arrow previous-year" id="other-projects-previous-year" aria-controls="other-projects-orbit" aria-label="Voltar à órbita de 2026" data-i18n-aria-label="other_projects_previous_year" hidden>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" class="other-project-year-arrow next-year" id="other-projects-next-year" aria-controls="other-projects-orbit" aria-label="Ver órbita de 2027" data-i18n-aria-label="other_projects_next_year">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </section>
       <section class="view about-view" id="view-sobre" aria-label="Sobre" data-i18n-aria-label="nav_about">
         <div class="about-content">
@@ -191,32 +205,39 @@
       </section>
       <section class="view project-detail-view" id="view-project-detail" aria-labelledby="detail-title">
         <button type="button" class="detail-back" id="back-to-projects" data-i18n="back_to_projects">
-          ← voltar a projetos
+          ← voltar
         </button>
         <div class="detail-content">
           <p class="detail-tag" id="detail-tag" data-i18n="sub_project_type">instalação multimédia</p>
           <h1 class="detail-title" id="detail-title" tabindex="-1"></h1>
           <p class="detail-year" id="detail-year"></p>
           <div class="other-project-detail" id="other-project-detail" hidden>
-            <div class="project-gallery other-project-gallery" aria-label="Fotografias de fotografia analógica em Lisboa" data-i18n-aria-label="other_gallery_label">
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 1" data-i18n-aria-label="gallery_button_1">
+            <div class="project-gallery other-project-gallery" role="region" tabindex="0" aria-label="Fotografias de fotografia analógica em Lisboa" data-i18n-aria-label="other_gallery_label">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 1" aria-describedby="other-photo-caption-1" data-i18n-aria-label="gallery_button_1">
                 <img src="assets/fotografia-analogica-032.png" alt="Edifícios vistos por trás de um corrimão" data-i18n-alt="other_gallery_alt_1" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-1" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 2" data-i18n-aria-label="gallery_button_2">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 2" aria-describedby="other-photo-caption-2" data-i18n-aria-label="gallery_button_2">
                 <img src="assets/fotografia-analogica-031.png" alt="Reflexo num espelho numa divisão escura" data-i18n-alt="other_gallery_alt_2" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-2" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 3" data-i18n-aria-label="gallery_button_3">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 3" aria-describedby="other-photo-caption-3" data-i18n-aria-label="gallery_button_3">
                 <img src="assets/fotografia-analogica-021.png" alt="Fachada ornamentada de um edifício em Lisboa" data-i18n-alt="other_gallery_alt_3" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-3" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 4" data-i18n-aria-label="gallery_button_4">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 4" aria-describedby="other-photo-caption-4" data-i18n-aria-label="gallery_button_4">
                 <img src="assets/fotografia-analogica-018.png" alt="Pessoa junto a um candeeiro e a uma palmeira numa praça" data-i18n-alt="other_gallery_alt_4" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-4" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 5" data-i18n-aria-label="gallery_button_5">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 5" aria-describedby="other-photo-caption-5" data-i18n-aria-label="gallery_button_5">
                 <img src="assets/fotografia-analogica-014.png" alt="Elétrico a atravessar uma rua de Lisboa" data-i18n-alt="other_gallery_alt_5" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-5" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
-              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 6" data-i18n-aria-label="gallery_button_6">
+              <button type="button" class="gallery-thumbnail" aria-label="Ampliar fotografia 6" aria-describedby="other-photo-caption-6" data-i18n-aria-label="gallery_button_6">
                 <img src="assets/fotografia-analogica-005.png" alt="Edifício residencial fotografado de baixo" data-i18n-alt="other_gallery_alt_6" loading="lazy" />
+                <span class="other-photo-caption" id="other-photo-caption-6" data-i18n="other_photo_caption">Lisboa · 2026</span>
               </button>
+              <p class="photo-orbit-hint" data-i18n="photo_gallery_hint">Arrasta ou usa o scroll para rodar</p>
             </div>
           </div>
           <aside class="other-project-meta" id="other-project-meta" hidden>
@@ -239,7 +260,7 @@
               controls
               preload="none"
               playsinline
-              aria-label="Vídeo do projeto sub.consciente"
+              aria-label="Vídeo da obra sub.consciente"
               data-i18n-aria-label="video_label"
             >
               <source src="assets/sub-consciente-video.mp4" type="video/mp4" />
@@ -294,7 +315,7 @@
     </button>
     <figure class="lightbox-figure">
       <img id="lightbox-image" alt="" />
-      <figcaption class="visually-hidden" id="lightbox-caption"></figcaption>
+      <figcaption class="lightbox-caption" id="lightbox-caption" hidden></figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Fotografia seguinte" data-i18n-aria-label="gallery_next">
       <span aria-hidden="true">›</span>
