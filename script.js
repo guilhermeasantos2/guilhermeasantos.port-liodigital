@@ -4,13 +4,15 @@ const translations = {
     nav_label: 'Secções principais',
     nav_projects: 'Obras',
     nav_about: 'Sobre',
-    nav_contact: 'Contacto',
+    nav_contact: 'Contacto/Imprensa',
     nav_other_projects: 'Outras Obras',
     contact_press: 'Imprensa',
+    press_kicker: 'Arquivo / Registos',
     press_articles_label: 'Artigos de imprensa',
-    press_scroll_label: 'Deslocar artigos de imprensa',
-    press_previous: 'Artigo anterior',
-    press_next: 'Artigo seguinte',
+    press_archive_label: 'Arquivo',
+    press_archive_order: 'Mais recentes primeiro',
+    press_copy: 'Cópia',
+    contact_email_label: 'Contacto direto',
     press_news: 'Notícia',
     press_report: 'Reportagem',
     press_publication: 'Publicação',
@@ -22,7 +24,7 @@ const translations = {
     year_navigation_label: 'Navegação entre anos',
     other_projects_previous_year: 'Voltar à órbita de 2026',
     other_projects_next_year: 'Ver órbita de 2027',
-    other_projects_coming_soon: 'Este espaço terá obras criadas em 2027',
+    other_projects_coming_soon: 'Obras em preparação — 2027',
     other_project_type: 'fotografia analógica',
     other_project_title: 'Fotografias Analógicas',
     view_project: 'Ver',
@@ -90,13 +92,15 @@ const translations = {
     nav_label: 'Main sections',
     nav_projects: 'Works',
     nav_about: 'About',
-    nav_contact: 'Contact',
+    nav_contact: 'Contact/Press',
     nav_other_projects: 'Other Works',
     contact_press: 'Press',
+    press_kicker: 'Archive / Records',
     press_articles_label: 'Press articles',
-    press_scroll_label: 'Scroll through press articles',
-    press_previous: 'Previous article',
-    press_next: 'Next article',
+    press_archive_label: 'Archive',
+    press_archive_order: 'Newest first',
+    press_copy: 'Copy',
+    contact_email_label: 'Direct contact',
     press_news: 'news',
     press_report: 'Feature',
     press_publication: 'Post',
@@ -108,7 +112,7 @@ const translations = {
     year_navigation_label: 'Year navigation',
     other_projects_previous_year: 'Return to the 2026 orbit',
     other_projects_next_year: 'View the 2027 orbit',
-    other_projects_coming_soon: 'This space will feature works created in 2027',
+    other_projects_coming_soon: 'Works in progress — 2027',
     other_project_type: 'analogue photography',
     other_project_title: 'Analogue Photographs',
     view_project: 'View',
@@ -264,9 +268,6 @@ function activateView(viewName) {
   if (viewName === 'outros-projetos' && currentOtherProjectsYear === 2026) {
     requestAnimationFrame(renderOtherProjects);
   }
-  if (viewName === 'contacto') {
-    requestAnimationFrame(updatePressControls);
-  }
   return true;
 }
 
@@ -276,104 +277,6 @@ document.querySelectorAll('.nav-item').forEach((btn) => {
     activateView(btn.dataset.view);
   });
 });
-
-const pressArticles = document.getElementById('press-articles');
-const pressPreviousButton = document.getElementById('press-previous');
-const pressNextButton = document.getElementById('press-next');
-const pressScrollbar = document.getElementById('press-scrollbar');
-const pressScrollbarThumb = pressScrollbar.querySelector('.press-scrollbar-thumb');
-
-function updatePressControls() {
-  const maxScroll = Math.max(0, pressArticles.scrollWidth - pressArticles.clientWidth);
-  pressPreviousButton.disabled = pressArticles.scrollLeft <= 1;
-  pressNextButton.disabled = pressArticles.scrollLeft >= maxScroll - 1;
-
-  pressScrollbar.hidden = maxScroll <= 1;
-  if (pressScrollbar.hidden) return;
-
-  const thumbWidth = Math.max(12, (pressArticles.clientWidth / pressArticles.scrollWidth) * 100);
-  const thumbPosition = (pressArticles.scrollLeft / maxScroll) * (100 - thumbWidth);
-  pressScrollbarThumb.style.width = `${thumbWidth}%`;
-  pressScrollbarThumb.style.left = `${thumbPosition}%`;
-  pressScrollbar.setAttribute('aria-valuenow', String(Math.round((pressArticles.scrollLeft / maxScroll) * 100)));
-}
-
-pressPreviousButton.addEventListener('click', () => {
-  pressArticles.scrollBy({ left: -pressArticles.clientWidth * 0.8, behavior: 'smooth' });
-});
-
-pressNextButton.addEventListener('click', () => {
-  pressArticles.scrollBy({ left: pressArticles.clientWidth * 0.8, behavior: 'smooth' });
-});
-
-pressArticles.addEventListener('scroll', updatePressControls, { passive: true });
-window.addEventListener('resize', updatePressControls);
-
-function scrollPressArticlesToPointer(clientX) {
-  const trackBounds = pressScrollbar.getBoundingClientRect();
-  const thumbWidth = pressScrollbarThumb.getBoundingClientRect().width;
-  const trackTravel = trackBounds.width - thumbWidth;
-  const maxScroll = pressArticles.scrollWidth - pressArticles.clientWidth;
-  if (trackTravel <= 0 || maxScroll <= 0) return;
-
-  const thumbPosition = Math.max(0, Math.min(trackTravel, clientX - trackBounds.left - thumbWidth / 2));
-  pressArticles.scrollLeft = (thumbPosition / trackTravel) * maxScroll;
-}
-
-let pressScrollbarDrag = null;
-pressScrollbar.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return;
-  event.preventDefault();
-
-  if (event.target === pressScrollbarThumb) {
-    pressScrollbarDrag = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScroll: pressArticles.scrollLeft
-    };
-    pressScrollbar.setPointerCapture(event.pointerId);
-    return;
-  }
-
-  scrollPressArticlesToPointer(event.clientX);
-});
-
-pressScrollbar.addEventListener('pointermove', (event) => {
-  if (!pressScrollbarDrag || event.pointerId !== pressScrollbarDrag.pointerId) return;
-
-  const trackTravel = pressScrollbar.clientWidth - pressScrollbarThumb.offsetWidth;
-  const maxScroll = pressArticles.scrollWidth - pressArticles.clientWidth;
-  if (trackTravel <= 0 || maxScroll <= 0) return;
-
-  const scrollDelta = ((event.clientX - pressScrollbarDrag.startX) / trackTravel) * maxScroll;
-  pressArticles.scrollLeft = Math.max(0, Math.min(maxScroll, pressScrollbarDrag.startScroll + scrollDelta));
-});
-
-function endPressScrollbarDrag(event) {
-  if (pressScrollbarDrag && event.pointerId === pressScrollbarDrag.pointerId) {
-    pressScrollbarDrag = null;
-  }
-}
-
-pressScrollbar.addEventListener('pointerup', endPressScrollbarDrag);
-pressScrollbar.addEventListener('pointercancel', endPressScrollbarDrag);
-pressScrollbar.addEventListener('keydown', (event) => {
-  const pageSize = pressArticles.clientWidth * 0.8;
-  if (event.key === 'ArrowLeft') {
-    pressArticles.scrollBy({ left: -pageSize, behavior: 'smooth' });
-  } else if (event.key === 'ArrowRight') {
-    pressArticles.scrollBy({ left: pageSize, behavior: 'smooth' });
-  } else if (event.key === 'Home') {
-    pressArticles.scrollTo({ left: 0, behavior: 'smooth' });
-  } else if (event.key === 'End') {
-    pressArticles.scrollTo({ left: pressArticles.scrollWidth, behavior: 'smooth' });
-  } else {
-    return;
-  }
-  event.preventDefault();
-});
-
-updatePressControls();
 
 // Alternar entre sub.consciente e WILLL
 function setProject(key) {
@@ -728,8 +631,8 @@ function setOtherProjectsYear(year) {
   otherProjectsOrbit.hidden = year !== 2026;
   otherProjectsOrbit.setAttribute('aria-hidden', String(year !== 2026));
   otherProjectsComingSoon.hidden = year !== 2027;
-  previousOtherProjectsYearButton.hidden = year === 2026;
-  nextOtherProjectsYearButton.hidden = year === 2027;
+  previousOtherProjectsYearButton.disabled = year === 2026;
+  nextOtherProjectsYearButton.disabled = year === 2027;
 
   if (year === 2026) {
     renderOtherProjects();

@@ -117,10 +117,10 @@
           <span id="other-project-year">2026</span>
         </div>
         <p class="other-projects-coming-soon" id="other-projects-coming-soon" data-i18n="other_projects_coming_soon" hidden>
-          Este espaço terá obras criadas em 2027
+          Obras em preparação — 2027
         </p>
         <div class="other-project-year-nav" role="group" aria-label="Navegação entre anos" data-i18n-aria-label="year_navigation_label">
-          <button type="button" class="other-project-year-arrow previous-year" id="other-projects-previous-year" aria-controls="other-projects-orbit" aria-label="Voltar à órbita de 2026" data-i18n-aria-label="other_projects_previous_year" hidden>
+          <button type="button" class="other-project-year-arrow previous-year" id="other-projects-previous-year" aria-controls="other-projects-orbit" aria-label="Voltar à órbita de 2026" data-i18n-aria-label="other_projects_previous_year" disabled>
             <span aria-hidden="true">←</span>
           </button>
           <button type="button" class="other-project-year-arrow next-year" id="other-projects-next-year" aria-controls="other-projects-orbit" aria-label="Ver órbita de 2027" data-i18n-aria-label="other_projects_next_year">
@@ -145,61 +145,77 @@
       </section>
       <section class="view contact-view" id="view-contacto" aria-label="Contacto" data-i18n-aria-label="nav_contact">
         <div class="contact-layout">
-          <h1 class="contact-title">
-            <span data-i18n="contact_press">Imprensa</span>
-            <span aria-hidden="true">↗</span>
-          </h1>
+          <div class="contact-heading">
+            <p class="contact-kicker" data-i18n="press_kicker">Arquivo / Registos</p>
+            <h1 class="contact-title" data-i18n="contact_press">Imprensa</h1>
+          </div>
           <div class="contact-details">
-            <div class="press-controls">
-              <button type="button" class="press-control" id="press-previous" aria-controls="press-articles" data-i18n-aria-label="press_previous" disabled>
-                <span aria-hidden="true">‹</span>
-              </button>
-              <button type="button" class="press-control" id="press-next" aria-controls="press-articles" data-i18n-aria-label="press_next">
-                <span aria-hidden="true">›</span>
-              </button>
+            <div class="press-archive-heading">
+              <span data-i18n="press_archive_label">Arquivo</span>
+              <span class="press-archive-order" data-i18n="press_archive_order">Mais recentes primeiro</span>
             </div>
-            <div class="press-articles" id="press-articles" role="region" tabindex="0" aria-label="Artigos de imprensa" data-i18n-aria-label="press_articles_label">
+            <div class="press-articles" id="press-articles" role="region" aria-label="Artigos de imprensa" data-i18n-aria-label="press_articles_label">
               <article class="press-article">
-                <p class="press-outlet">
-                  <a href="https://www.facebook.com/municipioviseu/posts/𝐄́-𝐡𝐨𝐣𝐞o-sons-à-solta-chega-ao-palco-da-feira-de-são-mateus-a-partir-das-22-hora/1457645343075741/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
-                  <span aria-hidden="true">|</span>
-                  <span data-i18n="press_publication">Publicação</span>
-                </p>
+                <span class="press-index" aria-hidden="true">04</span>
                 <p class="press-date"><time datetime="2026-08-12">12/08/2026</time></p>
-                <p class="press-article-title" data-i18n="press_municipality_title">Concerto Feira de São Mateus (WILLL)</p>
+                <div class="press-entry">
+                  <p class="press-outlet">
+                    <a href="https://www.facebook.com/municipioviseu/posts/𝐄́-𝐡𝐨𝐣𝐞o-sons-à-solta-chega-ao-palco-da-feira-de-são-mateus-a-partir-das-22-hora/1457645343075741/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="press_publication">Publicação</span>
+                    <span aria-hidden="true">·</span>
+                    <a class="press-copy-link" href="press-archive.html#record-04" target="_blank" rel="noopener noreferrer" data-i18n="press_copy">Cópia</a>
+                  </p>
+                  <p class="press-article-title" data-i18n="press_municipality_title">Concerto Feira de São Mateus (WILLL)</p>
+                </div>
               </article>
               <article class="press-article">
-                <p class="press-outlet">
-                  <a href="https://www.facebook.com/municipioviseu/posts/𝑺𝒆𝒍𝒆𝒄𝒊𝒐𝒏𝒂𝒅𝒐𝒔-𝒅𝒐-𝑺𝒐𝒏𝒔-𝒂̀-𝑺𝒐𝒍𝒕𝒂-𝒏𝒂-𝑭𝒆𝒊𝒓𝒂-𝒅𝒆-𝑺𝒂̃𝒐-𝑴𝒂𝒕𝒆𝒖𝒔-o-palco-da-feira-de-são-ma/1456004416573167/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
-                  <span aria-hidden="true">|</span>
-                  <span data-i18n="press_publication">Publicação</span>
-                </p>
+                <span class="press-index" aria-hidden="true">03</span>
                 <p class="press-date"><time datetime="2026-08-10">10/08/2026</time></p>
-                <p class="press-article-title" data-i18n="press_sons_selections_title">Selecionados do concurso "Sons à Solta" (WILLL)</p>
+                <div class="press-entry">
+                  <p class="press-outlet">
+                    <a href="https://www.facebook.com/municipioviseu/posts/𝑺𝒆𝒍𝒆𝒄𝒊𝒐𝒏𝒂𝒅𝒐𝒔-𝒅𝒐-𝑺𝒐𝒏𝒔-𝒂̀-𝑺𝒐𝒍𝒕𝒂-𝒏𝒂-𝑭𝒆𝒊𝒓𝒂-𝒅𝒆-𝑺𝒂̃𝒐-𝑴𝒂𝒕𝒆𝒖𝒔-o-palco-da-feira-de-são-ma/1456004416573167/" target="_blank" rel="noopener noreferrer">Município de Viseu</a>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="press_publication">Publicação</span>
+                    <span aria-hidden="true">·</span>
+                    <a class="press-copy-link" href="press-archive.html#record-03" target="_blank" rel="noopener noreferrer" data-i18n="press_copy">Cópia</a>
+                  </p>
+                  <p class="press-article-title" data-i18n="press_sons_selections_title">Selecionados do concurso "Sons à Solta" (WILLL)</p>
+                </div>
               </article>
               <article class="press-article">
-                <p class="press-outlet">
-                  <a href="https://www.calameo.com/read/0061439009b249ae6cef6" target="_blank" rel="noopener noreferrer">Jornal Entre Nós</a>
-                  <span aria-hidden="true">|</span>
-                  <span data-i18n="press_report">Reportagem</span>
-                </p>
+                <span class="press-index" aria-hidden="true">02</span>
                 <p class="press-date"><time datetime="2026-06-06">06/06/2026</time></p>
-                <p class="press-article-title" data-i18n="press_journal_title">Instalação sub.consciente</p>
+                <div class="press-entry">
+                  <p class="press-outlet">
+                    <a href="https://www.calameo.com/read/0061439009b249ae6cef6" target="_blank" rel="noopener noreferrer">Jornal Entre Nós</a>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="press_report">Reportagem</span>
+                    <span aria-hidden="true">·</span>
+                    <a class="press-copy-link" href="press-archive.html#record-02" target="_blank" rel="noopener noreferrer" data-i18n="press_copy">Cópia</a>
+                  </p>
+                  <p class="press-article-title" data-i18n="press_journal_title">Instalação sub.consciente</p>
+                </div>
               </article>
               <article class="press-article">
-                <p class="press-outlet">
-                  <a href="https://viseunow.pt/aluno-da-escola-secundaria-alves-martins-em-viseu-apresenta-instalacao-artistica-sobre-o-subconsciente/" target="_blank" rel="noopener noreferrer">viseunow</a>
-                  <span aria-hidden="true">|</span>
-                  <span data-i18n="press_news">notícia</span>
-                </p>
+                <span class="press-index" aria-hidden="true">01</span>
                 <p class="press-date"><time datetime="2026-05-23">23/05/2026</time></p>
-                <p class="press-article-title" data-i18n="press_viseunow_title">Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente</p>
+                <div class="press-entry">
+                  <p class="press-outlet">
+                    <a href="https://viseunow.pt/aluno-da-escola-secundaria-alves-martins-em-viseu-apresenta-instalacao-artistica-sobre-o-subconsciente/" target="_blank" rel="noopener noreferrer">viseunow</a>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="press_news">notícia</span>
+                    <span aria-hidden="true">·</span>
+                    <a class="press-copy-link" href="press-archive.html#record-01" target="_blank" rel="noopener noreferrer" data-i18n="press_copy">Cópia</a>
+                  </p>
+                  <p class="press-article-title" data-i18n="press_viseunow_title">Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente</p>
+                </div>
               </article>
             </div>
-            <div class="press-scrollbar" id="press-scrollbar" role="scrollbar" tabindex="0" aria-controls="press-articles" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll dos artigos" data-i18n-aria-label="press_scroll_label" hidden>
-              <span class="press-scrollbar-thumb"></span>
+            <div class="contact-email-block">
+              <span class="contact-email-label" data-i18n="contact_email_label">Contacto direto</span>
+              <a class="contact-email" href="mailto:guilhermeeaass@gmail.com">guilhermeeaass@gmail.com</a>
             </div>
-            <a class="contact-email" href="mailto:guilhermeeaass@gmail.com">guilhermeeaass@gmail.com</a>
           </div>
         </div>
       </section>
@@ -285,7 +301,7 @@
             <div class="detail-description">
               <p data-i18n="detail_description_1">Este objeto artístico, concebido como uma instalação, parte da exploração do subconsciente como espaço criador, anterior a qualquer consciência direta.</p>
               <p data-i18n="detail_description_2">Na estrutura, é projetada uma videoarte que surge como representação visual de pensamentos não racionais através de formas não definidas, fragmentadas e granuladas, durante um processo criativo intuitivo.</p>
-              <p data-i18n="detail_description_3">O som acompanha essa dinâmica, refletindo a atividade mental nas camadas mais profundas da consciência, um fluxo contínuo de sonoridades ambiente interrompido por distorções, evocando a sensação de uma subconsciência em processo de construção criativa.</p>
+              <p data-i18n="detail_description_3">O som acompanha essa dinâmica, refletindo as camadas mais profundas da consciência, um fluxo contínuo de sonoridades ambiente interrompido por distorções, evocando a sensação de uma subconsciência em processo de construção criativa.</p>
               <p data-i18n="detail_description_4">A obra propõe que é na ausência de um pensamento racional prevalente durante o processo artístico que é revelada, de forma mais autêntica, a identidade do artista.</p>
             </div>
             <div class="project-gallery" aria-label="Fotografias da instalação sub.consciente" data-i18n-aria-label="gallery_label">
