@@ -20,14 +20,20 @@ const translations = {
     press_sons_selections_title: 'Selecionados do concurso "Sons à Solta" (WILLL)',
     press_viseunow_title: 'Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente',
     press_journal_title: 'Instalação "sub.consciente"',
-    other_projects_label: 'Órbita de outras obras',
-    year_navigation_label: 'Navegação entre anos',
-    other_projects_previous_year: 'Voltar à órbita de 2026',
-    other_projects_next_year: 'Ver órbita de 2027',
-    other_projects_coming_soon: 'Obras em preparação — 2027',
+    other_projects_label: 'Outras obras',
+    work_rights_notice: 'Todos os direitos reservados. É proibida a reprodução e qualquer utilização das imagens sem autorização, incluindo para treino de inteligência artificial (Diretiva (UE) 2019/790, art. 4.º).',
     other_project_type: 'fotografia analógica',
     other_project_title: 'Fotografias Analógicas',
-    view_project: 'Ver',
+    animation_project_type: 'vídeo',
+    animation_project_title: 'isto não tem título.',
+    animation_video_label: 'Vídeo da obra isto não tem título.',
+    animation_author_names: 'Guilherme A. Santos, Maia Sereno, Carolina Santos e Íris Rodrigues',
+    animation_realization_label: 'Realização',
+    animation_ratio_label: 'Proporção',
+    animation_ratio: '16:9',
+    animation_project_context: 'Realizada para a UC de Computação Multimédia, lecionada por André Sier e Miguel Soares, FBAUL 2026-27',
+    animation_synopsis_1: '“isto não tem título.” (2026) é uma curta-metragem de animação 3D surrealista, hipnótica e não literal que propõe uma viagem pela estranheza da realidade e das múltiplas camadas da existência humana. A peça mergulha num ambiente semipsicadélico, intenso e insólito.',
+    animation_synopsis_2: 'Dividida em três atos, a narrativa percorre, respetivamente, diferentes estados da condição humana que frequentemente fazem-nos questionar o sentido de tudo: a monotonia da rotina quotidiana, a misantropia e a complexidade psicológica como um todo. Cada cena é uma metáfora visual que, além de ilustrar o tema central de cada ato, esconde outras camadas simbólicas, desafiando o espectador a questionar a própria natureza da existência.',
     other_photo_caption: 'Lisboa · 2026',
     photo_gallery_hint: 'Arrasta ou usa o scroll para rodar',
     other_project_subtitle: 'fotografia',
@@ -108,14 +114,20 @@ const translations = {
     press_sons_selections_title: 'Selected for the "Sons à Solta" contest (WILLL)',
     press_viseunow_title: 'Alves Martins Secondary School student in Viseu presents an artistic installation about the subconscious',
     press_journal_title: 'sub.consciente installation',
-    other_projects_label: 'Orbit of other works',
-    year_navigation_label: 'Year navigation',
-    other_projects_previous_year: 'Return to the 2026 orbit',
-    other_projects_next_year: 'View the 2027 orbit',
-    other_projects_coming_soon: 'Works in progress — 2027',
+    other_projects_label: 'Other works',
+    work_rights_notice: 'All rights reserved. Reproduction and any use of these images without authorization are prohibited, including for artificial intelligence training (Directive (EU) 2019/790, Art. 4).',
     other_project_type: 'analogue photography',
     other_project_title: 'Analogue Photographs',
-    view_project: 'View',
+    animation_project_type: 'video',
+    animation_project_title: 'isto não tem título.',
+    animation_video_label: 'Video of the artwork isto não tem título.',
+    animation_author_names: 'Guilherme A. Santos, Maia Sereno, Carolina Santos and Íris Rodrigues',
+    animation_realization_label: 'Direction',
+    animation_ratio_label: 'Aspect ratio',
+    animation_ratio: '16:9',
+    animation_project_context: 'Created for the Multimedia Computing course, taught by André Sier and Miguel Soares, FBAUL 2026-27',
+    animation_synopsis_1: '“isto não tem título.” (2026) is a surrealist, hypnotic and non-literal 3D animated short film that invites viewers on a journey through the strangeness of reality and the multiple layers of human existence. The piece immerses us in a semipsychedelic, intense and unusual environment.',
+    animation_synopsis_2: 'Divided into three acts, the narrative explores different states of the human condition that often make us question the meaning of everything: the monotony of daily routines, misanthropy and psychological complexity as a whole. Each scene is a visual metaphor that, beyond illustrating the central theme of each act, contains other symbolic layers, challenging viewers to question the very nature of existence.',
     other_photo_caption: 'Lisbon · 2026',
     photo_gallery_hint: 'Drag or use the scroll wheel to rotate',
     other_project_subtitle: 'photography',
@@ -265,7 +277,7 @@ function activateView(viewName) {
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   targetView.classList.add('active');
 
-  if (viewName === 'outros-projetos' && currentOtherProjectsYear === 2026) {
+  if (viewName === 'outros-projetos') {
     requestAnimationFrame(renderOtherProjects);
   }
   return true;
@@ -355,15 +367,25 @@ const otherPhotoGallery = otherProjectDetail.querySelector('.other-project-galle
 const otherProjectMeta = document.getElementById('other-project-meta');
 const detailContent = projectDetailView.querySelector('.detail-content');
 const otherProjectsOrbit = document.getElementById('other-projects-orbit');
-const otherProjectsYearLabel = document.getElementById('other-project-year');
-const otherProjectsComingSoon = document.getElementById('other-projects-coming-soon');
-const previousOtherProjectsYearButton = document.getElementById('other-projects-previous-year');
-const nextOtherProjectsYearButton = document.getElementById('other-projects-next-year');
 const otherProject = {
+  id: 'analogica',
+  typeKey: 'other_project_type',
+  year: '2026',
   image: 'assets/fotografia-analogica-lisboa.png'
 };
+const otherProjects = [
+  otherProject,
+  {
+    id: 'titulo',
+    typeKey: 'animation_project_type',
+    year: '2026',
+    image: 'assets/isto-nao-tem-titulo-esferas.jpg'
+  }
+];
 const otherProjectsView = document.getElementById('view-outros-projetos');
-const projectHoverCursor = document.createElement('span');
+const otherProjectsCaption = document.getElementById('other-projects-caption');
+const otherProjectsCaptionTitle = document.getElementById('other-projects-caption-title');
+const otherProjectsCaptionMeta = document.getElementById('other-projects-caption-meta');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let detailReturnView = null;
 let detailReturnFocus = null;
@@ -376,7 +398,7 @@ let otherProjectDragLastX = 0;
 let otherProjectDragStartX = 0;
 let otherProjectWasDragged = false;
 let suppressOtherProjectClickUntil = 0;
-let currentOtherProjectsYear = 2026;
+let activeOtherProjectCard = null;
 let photoOrbitRotation = 0;
 let photoOrbitTarget = 0;
 let photoOrbitFrame = null;
@@ -386,45 +408,37 @@ let photoDragStartX = 0;
 let photoWasDragged = false;
 let suppressPhotoGalleryClickUntil = 0;
 
-projectHoverCursor.className = 'project-hover-cursor';
-projectHoverCursor.setAttribute('aria-hidden', 'true');
-document.body.appendChild(projectHoverCursor);
-
-function hideProjectHoverCursor() {
-  projectHoverCursor.classList.remove('is-visible');
-}
-
 function updateOtherProjectCardTitles() {
-  const title = translations[currentLang].other_project_title;
-
   Array.from(otherProjectsOrbit.children).forEach((card) => {
+    const project = otherProjects[Number(card.dataset.projectIndex)];
+    const title = translations[currentLang][project.id === 'titulo'
+      ? 'animation_project_title'
+      : 'other_project_title'];
     card.setAttribute('aria-label', title);
-    const textPath = card.querySelector('.other-project-hover-text textPath');
-    if (textPath) textPath.textContent = title.toUpperCase();
   });
 
-  if (projectHoverCursor.classList.contains('is-visible')) {
-    projectHoverCursor.textContent = translations[currentLang].view_project;
-  }
+  if (activeOtherProjectCard) showOtherProjectsCaption(activeOtherProjectCard);
 }
 
-function updateProjectHoverCursor(event) {
-  const card = event.currentTarget;
-  if (event.pointerType === 'touch' || card.classList.contains('is-rear')) {
-    hideProjectHoverCursor();
-    return;
-  }
+function showOtherProjectsCaption(card) {
+  const project = otherProjects[Number(card.dataset.projectIndex)];
+  const titleKey = project.id === 'titulo'
+    ? 'animation_project_title'
+    : 'other_project_title';
 
-  projectHoverCursor.textContent = translations[currentLang].view_project;
-  projectHoverCursor.classList.add('is-visible');
-  const cursorRect = projectHoverCursor.getBoundingClientRect();
-  const minX = cursorRect.width / 2 + 8;
-  const minY = cursorRect.height / 2 + 8;
-  const x = Math.max(minX, Math.min(event.clientX, window.innerWidth - minX));
-  const y = Math.max(minY, Math.min(event.clientY, window.innerHeight - minY));
-  projectHoverCursor.style.left = `${x}px`;
-  projectHoverCursor.style.top = `${y}px`;
+  activeOtherProjectCard = card;
+  otherProjectsCaptionTitle.textContent = translations[currentLang][titleKey];
+  otherProjectsCaptionMeta.textContent =
+    `${translations[currentLang][project.typeKey]} · ${project.year}`;
+  otherProjectsCaption.hidden = false;
 }
+
+function hideOtherProjectsCaption() {
+  activeOtherProjectCard = null;
+  otherProjectsCaption.hidden = true;
+}
+
+otherProjectsView.addEventListener('pointerleave', hideOtherProjectsCaption);
 
 function renderPhotoOrbit() {
   const cards = Array.from(otherPhotoGallery.querySelectorAll('.gallery-thumbnail'));
@@ -483,56 +497,39 @@ function rotatePhotoOrbit(delta) {
 function renderOtherProjects() {
   if (!otherProjectsOrbit) return;
 
-  const cardCount = window.innerWidth <= 600 ? 6 : window.innerWidth <= 900 ? 8 : 10;
+  const cardsPerRow = window.innerWidth <= 600 ? 12 : window.innerWidth <= 900 ? 16 : 18;
+  const rowCount = 3;
+  const cardCount = cardsPerRow * rowCount;
   const curveSegmentCount = 5;
-  const svgNamespace = 'http://www.w3.org/2000/svg';
   if (!window.innerWidth || !window.innerHeight) return;
 
   if (otherProjectsOrbit.childElementCount !== cardCount) {
+    activeOtherProjectCard = null;
+    otherProjectsCaption.hidden = true;
     otherProjectsOrbit.replaceChildren();
     for (let cardIndex = 0; cardIndex < cardCount; cardIndex += 1) {
       const card = document.createElement('button');
       const face = document.createElement('span');
-      const hoverOrbit = document.createElementNS(svgNamespace, 'svg');
-      const hoverCircle = document.createElementNS(svgNamespace, 'path');
-      const hoverTextArc = document.createElementNS(svgNamespace, 'path');
-      const hoverText = document.createElementNS(svgNamespace, 'text');
-      const hoverTextPath = document.createElementNS(svgNamespace, 'textPath');
-      const hoverCircleId = `other-project-hover-circle-${cardIndex}`;
-      const hoverTextArcId = `${hoverCircleId}-text`;
-
+      const project = otherProjects[cardIndex % otherProjects.length];
+      const projectTitle = translations[currentLang][project.id === 'titulo'
+        ? 'animation_project_title'
+        : 'other_project_title'];
       card.type = 'button';
       card.className = 'other-project-card';
-      card.setAttribute('aria-label', translations[currentLang].other_project_title);
+      card.dataset.projectIndex = String(cardIndex % otherProjects.length);
+      card.setAttribute('aria-label', projectTitle);
       face.className = 'other-project-card-face';
       face.setAttribute('aria-hidden', 'true');
-      hoverOrbit.classList.add('other-project-hover-orbit');
-      hoverOrbit.setAttribute('viewBox', '0 0 200 200');
-      hoverOrbit.setAttribute('aria-hidden', 'true');
-      hoverCircle.id = hoverCircleId;
-      hoverCircle.setAttribute('d', 'M 100 18 a 82 82 0 1 1 0 164 a 82 82 0 1 1 0 -164');
-      hoverCircle.classList.add('other-project-hover-circle');
-      hoverTextArc.id = hoverTextArcId;
-      hoverTextArc.setAttribute('d', 'M 14 100 A 86 86 0 0 1 186 100');
-      hoverTextArc.setAttribute('fill', 'none');
-      hoverText.classList.add('other-project-hover-text');
-      hoverTextPath.setAttribute('href', `#${hoverTextArcId}`);
-      hoverTextPath.setAttribute('startOffset', '50%');
-      hoverTextPath.setAttribute('text-anchor', 'middle');
-      hoverTextPath.textContent = translations[currentLang].other_project_title.toUpperCase();
-      hoverText.appendChild(hoverTextPath);
-      hoverOrbit.append(hoverCircle, hoverTextArc, hoverText);
       for (let segmentIndex = 0; segmentIndex < curveSegmentCount; segmentIndex += 1) {
         const segment = document.createElement('span');
         segment.className = 'other-project-card-segment';
-        segment.style.backgroundImage = `url("${otherProject.image}")`;
+        segment.style.backgroundImage = `url("${project.image}")`;
         segment.style.backgroundPosition = `${(segmentIndex / (curveSegmentCount - 1)) * 100}% center`;
         face.appendChild(segment);
       }
-      card.append(face, hoverOrbit);
-      card.addEventListener('pointerenter', updateProjectHoverCursor);
-      card.addEventListener('pointermove', updateProjectHoverCursor);
-      card.addEventListener('pointerleave', hideProjectHoverCursor);
+      card.append(face);
+      card.addEventListener('pointerenter', () => showOtherProjectsCaption(card));
+      card.addEventListener('pointerleave', hideOtherProjectsCaption);
       card.addEventListener('click', (event) => {
         if (event.detail !== 0 && performance.now() < suppressOtherProjectClickUntil) return;
         openOtherProject(card);
@@ -541,14 +538,20 @@ function renderOtherProjects() {
     }
   }
 
-  const radius = Math.min(window.innerWidth * 0.72, window.innerHeight * 0.58, 700);
-  const firstCard = otherProjectsOrbit.firstElementChild;
+  const radius = window.innerWidth <= 600
+    ? window.innerWidth * 0.78
+    : Math.min(window.innerWidth * 0.9, window.innerHeight * 1.1, 1000);
+  const firstCard = otherProjectsOrbit.querySelector('.other-project-card:not([aria-hidden="true"])');
   const cardWidth = firstCard.offsetWidth;
   otherProjectsOrbit.style.setProperty('--orbit-radius', `${radius}px`);
   Array.from(otherProjectsOrbit.children).forEach((card, index) => {
+    const rowIndex = Math.floor(index / cardsPerRow);
+    const columnIndex = index % cardsPerRow;
+    const angle = (columnIndex / cardsPerRow) * 360 + (rowIndex * 180) / cardsPerRow;
+    card.style.top = `${((rowIndex + 1) / (rowCount + 1)) * 100}%`;
     card.style.marginLeft = `${-cardWidth / 2}px`;
     card.style.transform =
-      `translateY(${-card.offsetHeight / 2}px) rotateY(${(index / cardCount) * 360}deg) translateZ(var(--orbit-radius))`;
+      `translateY(-50%) rotateY(${angle}deg) translateZ(calc(var(--orbit-radius) * -1))`;
 
     Array.from(card.querySelectorAll('.other-project-card-segment')).forEach((segment, segmentIndex) => {
       const segmentWidth = cardWidth / curveSegmentCount;
@@ -569,23 +572,26 @@ function renderOtherProjects() {
 }
 
 function updateOtherProjectCardDepth(rotation) {
-  const cardCount = window.innerWidth <= 600 ? 6 : window.innerWidth <= 900 ? 8 : 10;
+  const cardsPerRow = window.innerWidth <= 600 ? 12 : window.innerWidth <= 900 ? 16 : 18;
   Array.from(otherProjectsOrbit.children).forEach((card, index) => {
-    const angle = ((index / cardCount) * 360 + rotation) * (Math.PI / 180);
+    const rowIndex = Math.floor(index / cardsPerRow);
+    const columnIndex = index % cardsPerRow;
+    const angle = ((columnIndex / cardsPerRow) * 360
+      + (rowIndex * 180) / cardsPerRow
+      + rotation) * (Math.PI / 180);
     const cosine = Math.cos(angle);
-    const rearAmount = Math.max(0, -cosine);
-    const rearFade = Math.pow(rearAmount, 1.5);
-    card.classList.toggle('is-rear', cosine < 0);
-    card.style.opacity = (1 - rearFade * 0.48).toFixed(2);
-    card.style.setProperty('--depth-fade', (rearFade * 0.18).toFixed(2));
+    const isRear = cosine < 0;
+    card.classList.toggle('is-rear', isRear);
+    card.hidden = isRear;
+    card.style.opacity = '1';
+    card.style.pointerEvents = isRear ? 'none' : 'auto';
+    card.tabIndex = isRear ? -1 : 0;
+    card.setAttribute('aria-hidden', String(isRear));
   });
 }
 
 function animateOtherProjects(timestamp) {
-  if (
-    !otherProjectsView.classList.contains('active')
-    || currentOtherProjectsYear !== 2026
-  ) {
+  if (!otherProjectsView.classList.contains('active')) {
     otherProjectOrbitFrame = null;
     otherProjectOrbitLastFrame = null;
     return;
@@ -620,60 +626,41 @@ function startOtherProjectOrbit() {
   }
 }
 
-function setOtherProjectsYear(year) {
-  if (year !== 2026 && year !== 2027) {
-    console.error(`Unsupported projects year "${year}".`);
-    return false;
-  }
-
-  currentOtherProjectsYear = year;
-  otherProjectsYearLabel.textContent = String(year);
-  otherProjectsOrbit.hidden = year !== 2026;
-  otherProjectsOrbit.setAttribute('aria-hidden', String(year !== 2026));
-  otherProjectsComingSoon.hidden = year !== 2027;
-  previousOtherProjectsYearButton.disabled = year === 2026;
-  nextOtherProjectsYearButton.disabled = year === 2027;
-
-  if (year === 2026) {
-    renderOtherProjects();
-  } else {
-    hideProjectHoverCursor();
-    if (otherProjectOrbitFrame !== null) {
-      cancelAnimationFrame(otherProjectOrbitFrame);
-    }
-    otherProjectOrbitFrame = null;
-    otherProjectOrbitLastFrame = null;
-  }
-
-  return true;
-}
-
-nextOtherProjectsYearButton.addEventListener('click', () => {
-  if (setOtherProjectsYear(2027)) previousOtherProjectsYearButton.focus();
-});
-
-previousOtherProjectsYearButton.addEventListener('click', () => {
-  if (setOtherProjectsYear(2026)) nextOtherProjectsYearButton.focus();
-});
-
 function openOtherProject(trigger) {
+  const project = otherProjects[Number(trigger.dataset.projectIndex)];
+  const isAnimation = project.id === 'titulo';
+  hideOtherProjectsCaption();
   detailReturnView = document.getElementById('view-outros-projetos');
   detailReturnFocus = trigger;
-  detailTitle.textContent = translations[currentLang].other_project_title;
+  detailTitle.textContent = translations[currentLang][isAnimation
+    ? 'animation_project_title'
+    : 'other_project_title'];
   detailYear.textContent = '';
   detailYear.hidden = true;
-  detailTag.textContent = translations[currentLang].other_project_subtitle;
+  detailTag.textContent = isAnimation
+    ? `${translations[currentLang].animation_project_type} · 2026`
+    : translations[currentLang].other_project_subtitle;
   subProjectDetails.hidden = true;
   detailText.hidden = true;
-  otherProjectDetail.hidden = false;
-  otherProjectMeta.hidden = false;
+  otherProjectDetail.hidden = isAnimation;
+  otherProjectMeta.hidden = isAnimation;
+  document.getElementById('animation-project-details').hidden = !isAnimation;
+  document.getElementById('animation-project-meta').hidden = !isAnimation;
   detailContent.classList.add('is-other-project');
   projectDetailView.classList.add('is-other-project');
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   projectDetailView.classList.add('active');
   detailTitle.focus({ preventScroll: true });
   projectDetailView.scrollTop = 0;
-  renderPhotoOrbit();
+  if (isAnimation) {
+    const video = document.getElementById('animation-project-details').querySelector('video');
+    if (video.preload === 'none') {
+      video.preload = 'metadata';
+      video.load();
+    }
+  } else {
+    renderPhotoOrbit();
+  }
 }
 
 otherPhotoGallery.addEventListener('wheel', (event) => {
@@ -727,10 +714,7 @@ otherPhotoGallery.addEventListener('keydown', (event) => {
 });
 
 otherProjectsView.addEventListener('wheel', (event) => {
-  if (
-    !otherProjectsView.classList.contains('active')
-    || currentOtherProjectsYear !== 2026
-  ) return;
+  if (!otherProjectsView.classList.contains('active')) return;
 
   event.preventDefault();
   const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX)
@@ -741,7 +725,7 @@ otherProjectsView.addEventListener('wheel', (event) => {
 }, { passive: false });
 
 otherProjectsView.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0 || currentOtherProjectsYear !== 2026) return;
+  if (event.button !== 0) return;
   otherProjectDragPointerId = event.pointerId;
   otherProjectDragStartX = event.clientX;
   otherProjectDragLastX = event.clientX;
@@ -788,6 +772,8 @@ function updateProjectDetail() {
   detailTag.textContent = currentLang === 'pt' ? item.summaryPt : item.summaryEn;
   otherProjectDetail.hidden = true;
   otherProjectMeta.hidden = true;
+  document.getElementById('animation-project-details').hidden = true;
+  document.getElementById('animation-project-meta').hidden = true;
   detailContent.classList.remove('is-other-project');
   projectDetailView.classList.remove('is-other-project');
   const showingSub = currentProjectKey === 'sub';
@@ -915,8 +901,15 @@ function setLanguage(language) {
     if (otherProjectDetail.hidden) {
       updateProjectDetail();
     } else {
-      detailTitle.textContent = translations[currentLang].other_project_title;
-      detailTag.textContent = translations[currentLang].other_project_subtitle;
+      const isAnimation = !document.getElementById('animation-project-details').hidden;
+      detailTitle.textContent = translations[currentLang][isAnimation
+        ? 'animation_project_title'
+        : 'other_project_title'];
+      detailTag.textContent = isAnimation
+        ? `${translations[currentLang].animation_project_type} · 2026`
+        : translations[currentLang].other_project_subtitle;
+      detailYear.textContent = '';
+      detailYear.hidden = true;
     }
   }
 }
@@ -929,7 +922,6 @@ applyTranslations();
 window.addEventListener('resize', () => {
   if (
     document.getElementById('view-outros-projetos').classList.contains('active')
-    && currentOtherProjectsYear === 2026
   ) {
     renderOtherProjects();
   }

@@ -111,21 +111,11 @@
           </aside>
         </div>
       </section>
-      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Órbita de outras obras" data-i18n-aria-label="other_projects_label">
+      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Outras obras" data-i18n-aria-label="other_projects_label">
         <div class="other-projects-orbit" id="other-projects-orbit"></div>
-        <div class="other-project-year-badge" aria-live="polite">
-          <span id="other-project-year">2026</span>
-        </div>
-        <p class="other-projects-coming-soon" id="other-projects-coming-soon" data-i18n="other_projects_coming_soon" hidden>
-          Obras em preparação — 2027
-        </p>
-        <div class="other-project-year-nav" role="group" aria-label="Navegação entre anos" data-i18n-aria-label="year_navigation_label">
-          <button type="button" class="other-project-year-arrow previous-year" id="other-projects-previous-year" aria-controls="other-projects-orbit" aria-label="Voltar à órbita de 2026" data-i18n-aria-label="other_projects_previous_year" disabled>
-            <span aria-hidden="true">←</span>
-          </button>
-          <button type="button" class="other-project-year-arrow next-year" id="other-projects-next-year" aria-controls="other-projects-orbit" aria-label="Ver órbita de 2027" data-i18n-aria-label="other_projects_next_year">
-            <span aria-hidden="true">→</span>
-          </button>
+        <div class="other-projects-caption" id="other-projects-caption" aria-live="polite" aria-atomic="true" hidden>
+          <h2 class="other-projects-caption-title" id="other-projects-caption-title"></h2>
+          <p class="other-projects-caption-meta" id="other-projects-caption-meta"></p>
         </div>
       </section>
       <section class="view about-view" id="view-sobre" aria-label="Sobre" data-i18n-aria-label="nav_about">
@@ -270,6 +260,34 @@
               <p class="other-project-meta-value" data-i18n="other_project_material">Película 35mm</p>
             </div>
           </aside>
+          <div class="animation-project-details" id="animation-project-details" hidden>
+            <video
+              class="detail-video"
+              controls
+              preload="none"
+              playsinline
+              aria-label="Vídeo da obra isto não tem título."
+              data-i18n-aria-label="animation_video_label"
+            >
+              <source src="https://pub-e506e65a4f8e4d718afdfedf445b5f3f.r2.dev/isto%20n%C3%A3o%20tem%20t%C3%ADtulo%20vf.mp4" type="video/mp4" />
+              <span data-i18n="video_fallback">O teu navegador não suporta a reprodução de vídeo.</span>
+            </video>
+            <div class="detail-description">
+              <p data-i18n="animation_synopsis_1">“isto não tem título.” (2026) é uma curta-metragem de animação 3D surrealista, hipnótica e não literal que propõe uma viagem pela estranheza da realidade e das múltiplas camadas da existência humana. A peça mergulha num ambiente semipsicadélico, intenso e insólito.</p>
+              <p data-i18n="animation_synopsis_2">Dividida em três atos, a narrativa percorre, respetivamente, diferentes estados da condição humana que frequentemente fazem-nos questionar o sentido de tudo: a monotonia da rotina quotidiana, a misantropia e a complexidade psicológica como um todo. Cada cena é uma metáfora visual que, além de ilustrar o tema central de cada ato, esconde outras camadas simbólicas, desafiando o espectador a questionar a própria natureza da existência.</p>
+            </div>
+          </div>
+          <aside class="other-project-meta animation-project-meta" id="animation-project-meta" hidden>
+            <div>
+              <p class="other-project-meta-label" data-i18n="animation_ratio_label">Proporção</p>
+              <p class="other-project-meta-value" data-i18n="animation_ratio">16:9</p>
+            </div>
+            <div>
+              <p class="other-project-meta-label" data-i18n="animation_realization_label">Realização</p>
+              <p class="other-project-meta-value" data-i18n="animation_author_names">Guilherme A. Santos, Maia Sereno, Carolina Santos e Íris Rodrigues</p>
+            </div>
+            <p class="animation-project-context" data-i18n="animation_project_context">Realizada para a UC de Computação Multimédia, lecionada por André Sier e Miguel Soares, FBAUL 2026-27</p>
+          </aside>
           <div class="sub-project-details" id="sub-project-details" hidden>
             <video
               class="detail-video"
@@ -301,7 +319,7 @@
             <div class="detail-description">
               <p data-i18n="detail_description_1">Este objeto artístico, concebido como uma instalação, parte da exploração do subconsciente como espaço criador, anterior a qualquer consciência direta.</p>
               <p data-i18n="detail_description_2">Na estrutura, é projetada uma videoarte que surge como representação visual de pensamentos não racionais através de formas não definidas, fragmentadas e granuladas, durante um processo criativo intuitivo.</p>
-              <p data-i18n="detail_description_3">O som acompanha essa dinâmica, refletindo as camadas mais profundas da consciência, um fluxo contínuo de sonoridades ambiente interrompido por distorções, evocando a sensação de uma subconsciência em processo de construção criativa.</p>
+              <p data-i18n="detail_description_3">O som acompanha essa dinâmica, reflentindo as camadas mais profundas da consciência, um fluxo contínuo de sonoridades ambiente interrompido por distorções, evocando a sensação de uma subconsciência em processo de construção criativa.</p>
               <p data-i18n="detail_description_4">A obra propõe que é na ausência de um pensamento racional prevalente durante o processo artístico que é revelada, de forma mais autêntica, a identidade do artista.</p>
             </div>
             <div class="project-gallery" aria-label="Fotografias da instalação sub.consciente" data-i18n-aria-label="gallery_label">
@@ -321,6 +339,9 @@
           </div>
           <div class="detail-text" id="detail-text"></div>
         </div>
+        <p class="work-rights" data-i18n="work_rights_notice">
+          Todos os direitos reservados. É proibida a reprodução e qualquer utilização das imagens sem autorização, incluindo para treino de inteligência artificial (Diretiva (UE) 2019/790, art. 4.º).
+        </p>
       </section>
     </main>
   </div>

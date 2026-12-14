@@ -169,121 +169,12 @@ body {
   z-index: 1;
   transform-style: preserve-3d;
   will-change: transform;
-  transform:
-    translateX(6vw)
-    translateY(-6vh)
-    rotateX(-16deg)
-    rotateZ(-12deg)
-    rotateY(var(--orbit-rotation, 0deg));
+  transform: scale(1.08) rotateY(var(--orbit-rotation, 0deg));
+  pointer-events: none;
 }
 
 .other-projects-orbit:has(.other-project-card:not(.is-rear):hover, .other-project-card:not(.is-rear):focus-visible) {
   z-index: 3;
-}
-
-.other-project-year-badge {
-  position: absolute;
-  bottom: var(--bottom-alignment-offset);
-  right: clamp(1.25rem, 4vw, 3.5rem);
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--magenta);
-  font-family: var(--mono);
-  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(2px);
-  pointer-events: none;
-  transform: none;
-}
-
-.other-projects-coming-soon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: clamp(0.68rem, 0.8vw, 0.78rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.other-projects-coming-soon[hidden],
-.other-project-year-arrow[hidden] {
-  display: none;
-}
-
-.other-project-year-nav {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.other-project-year-arrow {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  width: 3rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.35rem;
-  cursor: pointer;
-  pointer-events: auto;
-  transform: translateY(-50%);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.other-project-year-arrow.previous-year {
-  left: clamp(1.25rem, 4vw, 3.5rem);
-}
-
-.other-project-year-arrow.next-year {
-  right: clamp(1.25rem, 4vw, 3.5rem);
-}
-
-.other-project-year-arrow:hover {
-  background: transparent;
-  color: var(--magenta);
-}
-
-.other-project-year-arrow:focus-visible {
-  outline: 2px solid var(--magenta);
-  outline-offset: 4px;
-}
-
-.other-project-year-arrow:disabled {
-  opacity: 0.22;
-  cursor: default;
-}
-
-.other-project-year-arrow:disabled:hover {
-  color: var(--ink);
-  transform: translateY(-50%);
-}
-
-.other-project-year-arrow.next-year:hover {
-  transform: translateY(-50%) translateX(3px);
-}
-
-.other-project-year-arrow.previous-year:hover {
-  transform: translateY(-50%) translateX(-3px);
 }
 
 .other-projects-view.is-dragging,
@@ -295,7 +186,7 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(100px, 10vw, 138px);
+  width: clamp(160px, 18vw, 225px);
   aspect-ratio: 1.5;
   overflow: visible;
   border: 0;
@@ -304,6 +195,7 @@ body {
   cursor: pointer;
   backface-visibility: visible;
   transform-style: preserve-3d;
+  pointer-events: auto;
 }
 
 .other-project-card-face {
@@ -330,15 +222,6 @@ body {
   transform-style: preserve-3d;
 }
 
-.other-project-card-segment::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: rgba(255, 255, 255, var(--depth-fade, 0));
-  content: '';
-  pointer-events: none;
-}
-
 .other-project-card-segment:first-child {
   border-radius: 0.65rem 0 0 0.65rem;
 }
@@ -347,82 +230,47 @@ body {
   border-radius: 0 0.65rem 0.65rem 0;
 }
 
-.project-hover-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 20;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--magenta);
-  color: var(--ink);
-  font: 500 0.9rem/1.2 var(--sans);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.94);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.project-hover-cursor.is-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.other-project-hover-orbit {
+.other-projects-caption {
   position: absolute;
-  top: 50%;
+  bottom: clamp(3.25rem, 10vh, 6rem);
   left: 50%;
-  z-index: 0;
-  width: clamp(204px, 20.4vw, 280px);
-  height: auto;
-  aspect-ratio: 1;
-  overflow: visible;
-  opacity: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  width: min(90vw, 780px);
+  gap: 0.45rem;
+  text-align: center;
   pointer-events: none;
-  transform: translate(-50%, -50%) translateZ(-2px);
-  transition: opacity 0.2s ease;
+  transform: translateX(-50%);
 }
 
-.other-project-hover-circle {
-  fill: none;
-  stroke: var(--magenta);
-  stroke-width: 1.25;
-  stroke-opacity: 0.65;
+.other-projects-caption[hidden] {
+  display: none;
 }
 
-.other-project-hover-text {
-  fill: var(--magenta);
-  fill-opacity: 0.75;
+.other-projects-caption-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.other-projects-caption-meta {
+  margin: 0;
+  color: var(--muted);
   font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.15px;
-}
-
-.other-project-hover-orbit textPath {
-  text-anchor: middle;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .other-project-card {
-    cursor: none;
-  }
-
-  .other-projects-view.is-dragging .other-project-card {
-    cursor: none;
-  }
+  font-size: clamp(0.68rem, 0.9vw, 0.85rem);
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .other-project-card:not(.is-rear):hover .other-project-card-face,
 .other-project-card:not(.is-rear):focus-visible .other-project-card-face {
   transform: scale(1.05);
-}
-
-.other-project-card:not(.is-rear):hover .other-project-hover-orbit,
-.other-project-card:not(.is-rear):focus-visible .other-project-hover-orbit {
-  opacity: 1;
 }
 
 .other-project-detail {
@@ -944,12 +792,12 @@ model-viewer[hidden] {
 .detail-content.is-other-project {
   display: grid;
   width: min(100%, 1400px);
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
   grid-template-areas:
     'title meta'
     'tag meta'
     'gallery meta';
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  column-gap: clamp(1rem, 2vw, 2rem);
   align-content: start;
 }
 
@@ -971,6 +819,39 @@ model-viewer[hidden] {
   margin-top: 2rem;
 }
 
+.animation-project-details {
+  grid-area: gallery;
+  margin-top: 2rem;
+}
+
+.animation-project-details[hidden],
+.animation-project-meta[hidden] {
+  display: none;
+}
+
+.animation-project-details .detail-video {
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 0;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.animation-project-details .detail-description {
+  max-width: 820px;
+  margin: 2.5rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.animation-project-context {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .other-project-meta {
   display: grid;
   grid-area: meta;
@@ -982,6 +863,26 @@ model-viewer[hidden] {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.5;
+}
+
+.animation-project-meta {
+  grid-area: meta;
+}
+
+.other-project-meta.animation-project-meta {
+  padding: 0;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.animation-project-meta .other-project-meta-label {
+  color: var(--muted);
+}
+
+.animation-project-meta .other-project-meta-value {
+  color: var(--ink);
 }
 
 .other-project-meta[hidden] {
@@ -1017,6 +918,16 @@ model-viewer[hidden] {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.65;
+}
+
+.work-rights {
+  width: min(100%, 1080px);
+  margin: 2.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 0.72rem/1.5 var(--mono);
+  text-align: center;
 }
 
 .detail-text p + p {
@@ -1412,6 +1323,11 @@ model-viewer[hidden] {
     border-left: 0;
   }
 
+  .other-project-meta.animation-project-meta {
+    padding: 1.25rem 0 0;
+    border: 0;
+  }
+
   .projects-split {
     height: 100%;
     transform: translateY(-1.25rem);
@@ -1459,6 +1375,10 @@ model-viewer[hidden] {
 @media (max-width: 600px) {
   :root {
     --mobile-header: 92px;
+  }
+
+  .other-projects-caption {
+    bottom: clamp(2.75rem, 6vh, 3.5rem);
   }
 
   html,
@@ -1581,45 +1501,12 @@ model-viewer[hidden] {
     display: none;
   }
 
-  .other-project-year-badge {
-    top: auto;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    font-size: 1.4rem;
-  }
-
-  .other-project-year-nav {
-    inset: var(--mobile-header) 0 0;
-  }
-
-  .other-project-year-arrow.previous-year {
-    left: 0.75rem;
-  }
-
-  .other-project-year-arrow.next-year {
-    right: 0.75rem;
-  }
-
-  .other-projects-coming-soon {
-    top: 50%;
-    font-size: 0.68rem;
-  }
-
   .view.other-projects-view {
     perspective: 1500px;
   }
 
   .other-projects-orbit {
-    transform:
-      translateX(3vw)
-      translateY(-2vh)
-      rotateX(-10deg)
-      rotateZ(-8deg)
-      rotateY(var(--orbit-rotation, 0deg));
-  }
-
-  .other-project-card {
-    width: clamp(98px, 30vw, 120px);
+    transform: scale(1.08) rotateY(var(--orbit-rotation, 0deg));
   }
 
   .other-project-gallery {
