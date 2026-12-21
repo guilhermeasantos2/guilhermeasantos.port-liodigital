@@ -2,10 +2,10 @@ const translations = {
   pt: {
     language_label: 'Idioma',
     nav_label: 'Secções principais',
-    nav_projects: 'Obras',
+    nav_projects: 'WILLL',
     nav_about: 'Sobre',
     nav_contact: 'Contacto/Imprensa',
-    nav_other_projects: 'Outras Obras',
+    nav_other_projects: 'Todas as Obras',
     contact_press: 'Imprensa',
     press_kicker: 'Arquivo / Registos',
     press_articles_label: 'Artigos de imprensa',
@@ -20,7 +20,8 @@ const translations = {
     press_sons_selections_title: 'Selecionados do concurso "Sons à Solta" (WILLL)',
     press_viseunow_title: 'Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente',
     press_journal_title: 'Instalação "sub.consciente"',
-    other_projects_label: 'Outras obras',
+    other_projects_label: 'Todas as obras',
+    sub_project_title: 'sub.consciente',
     work_rights_notice: 'Todos os direitos reservados. É proibida a reprodução e qualquer utilização das imagens sem autorização, incluindo para treino de inteligência artificial (Diretiva (UE) 2019/790, art. 4.º).',
     other_project_type: 'fotografia analógica',
     other_project_title: 'Fotografias Analógicas',
@@ -96,10 +97,10 @@ const translations = {
   en: {
     language_label: 'Language',
     nav_label: 'Main sections',
-    nav_projects: 'Works',
+    nav_projects: 'WILLL',
     nav_about: 'About',
     nav_contact: 'Contact/Press',
-    nav_other_projects: 'Other Works',
+    nav_other_projects: 'All Works',
     contact_press: 'Press',
     press_kicker: 'Archive / Records',
     press_articles_label: 'Press articles',
@@ -114,7 +115,8 @@ const translations = {
     press_sons_selections_title: 'Selected for the "Sons à Solta" contest (WILLL)',
     press_viseunow_title: 'Alves Martins Secondary School student in Viseu presents an artistic installation about the subconscious',
     press_journal_title: 'sub.consciente installation',
-    other_projects_label: 'Other works',
+    other_projects_label: 'All works',
+    sub_project_title: 'sub.consciente',
     work_rights_notice: 'All rights reserved. Reproduction and any use of these images without authorization are prohibited, including for artificial intelligence training (Directive (EU) 2019/790, Art. 4).',
     other_project_type: 'analogue photography',
     other_project_title: 'Analogue Photographs',
@@ -262,7 +264,7 @@ const projectsData = {
 };
 
 let currentLang = 'pt';
-let currentProjectKey = 'sub';
+let currentProjectKey = 'willl';
 
 function activateView(viewName) {
   const targetView = document.getElementById(`view-${viewName}`);
@@ -275,6 +277,20 @@ function activateView(viewName) {
     button.classList.toggle('active', button.dataset.view === viewName);
   });
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
+
+  if (viewName === 'willl') {
+    setProject('willl');
+    activeOtherProjectId = null;
+    detailReturnView = null;
+    detailReturnFocus = null;
+    updateProjectDetail();
+    if (backToProjectsButton) backToProjectsButton.hidden = true;
+    projectDetailView.classList.add('active');
+    detailTitle.focus({ preventScroll: true });
+    projectDetailView.scrollTop = 0;
+    return true;
+  }
+
   targetView.classList.add('active');
 
   if (viewName === 'outros-projetos') {
@@ -333,23 +349,7 @@ function setProject(key) {
     projectsSplit.classList.remove('project-transitioning');
     void projectsSplit.offsetWidth;
     projectsSplit.classList.add('project-transitioning');
-    lastProjectWheelTime = performance.now();
   }
-}
-
-let lastProjectWheelTime = 0;
-const projectWheelCooldown = 750;
-
-const projectsView = document.getElementById('view-projetos');
-if (projectsView) {
-  projectsView.addEventListener('wheel', (event) => {
-    if (!projectsView.classList.contains('active') || Math.abs(event.deltaY) < 35) return;
-
-    event.preventDefault();
-    if (performance.now() - lastProjectWheelTime < projectWheelCooldown) return;
-
-    setProject(currentProjectKey === 'sub' ? 'willl' : 'sub');
-  }, { passive: false });
 }
 
 setProject(currentProjectKey);
@@ -369,6 +369,7 @@ const detailContent = projectDetailView.querySelector('.detail-content');
 const otherProjectsOrbit = document.getElementById('other-projects-orbit');
 const otherProject = {
   id: 'analogica',
+  titleKey: 'other_project_title',
   typeKey: 'other_project_type',
   year: '2026',
   image: 'assets/fotografia-analogica-lisboa.png'
@@ -377,9 +378,17 @@ const otherProjects = [
   otherProject,
   {
     id: 'titulo',
+    titleKey: 'animation_project_title',
     typeKey: 'animation_project_type',
     year: '2026',
     image: 'assets/isto-nao-tem-titulo-esferas.jpg'
+  },
+  {
+    id: 'sub',
+    titleKey: 'sub_project_title',
+    typeKey: 'sub_project_type',
+    year: '2026',
+    image: 'assets/sub-consciente-photo-02.png'
   }
 ];
 const otherProjectsView = document.getElementById('view-outros-projetos');
@@ -389,6 +398,7 @@ const otherProjectsCaptionMeta = document.getElementById('other-projects-caption
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let detailReturnView = null;
 let detailReturnFocus = null;
+let activeOtherProjectId = null;
 let otherProjectOrbitFrame = null;
 let otherProjectOrbitLastFrame = null;
 let otherProjectOrbitRotation = 0;
@@ -411,9 +421,7 @@ let suppressPhotoGalleryClickUntil = 0;
 function updateOtherProjectCardTitles() {
   Array.from(otherProjectsOrbit.children).forEach((card) => {
     const project = otherProjects[Number(card.dataset.projectIndex)];
-    const title = translations[currentLang][project.id === 'titulo'
-      ? 'animation_project_title'
-      : 'other_project_title'];
+    const title = translations[currentLang][project.titleKey];
     card.setAttribute('aria-label', title);
   });
 
@@ -422,14 +430,14 @@ function updateOtherProjectCardTitles() {
 
 function showOtherProjectsCaption(card) {
   const project = otherProjects[Number(card.dataset.projectIndex)];
-  const titleKey = project.id === 'titulo'
-    ? 'animation_project_title'
-    : 'other_project_title';
 
   activeOtherProjectCard = card;
-  otherProjectsCaptionTitle.textContent = translations[currentLang][titleKey];
+  otherProjectsCaptionTitle.textContent = translations[currentLang][project.titleKey];
+  const hoverType = project.id === 'analogica'
+    ? translations[currentLang].other_project_subtitle
+    : translations[currentLang][project.typeKey];
   otherProjectsCaptionMeta.textContent =
-    `${translations[currentLang][project.typeKey]} · ${project.year}`;
+    `${hoverType} · ${project.year}`;
   otherProjectsCaption.hidden = false;
 }
 
@@ -503,6 +511,71 @@ function renderOtherProjects() {
   const curveSegmentCount = 5;
   if (!window.innerWidth || !window.innerHeight) return;
 
+  const projectOrder = [];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+    const baseCount = Math.floor(cardsPerRow / otherProjects.length);
+    const remainder = cardsPerRow % otherProjects.length;
+    const remaining = otherProjects.map((project, projectIndex) =>
+      baseCount + (projectIndex < remainder ? 1 : 0));
+    const row = new Array(cardsPerRow);
+    let randomState = (rowIndex + 1) * 0x1f123bb5;
+
+    function fillColumn(columnIndex) {
+      if (columnIndex === cardsPerRow) return true;
+
+      const candidates = [0, 1, 2].sort(() => {
+        randomState = (randomState * 1664525 + 1013904223) >>> 0;
+        return (randomState & 1) ? 1 : -1;
+      });
+
+      for (const projectIndex of candidates) {
+        if (remaining[projectIndex] <= 0) continue;
+        if (columnIndex > 0 && row[columnIndex - 1] === projectIndex) continue;
+        if (columnIndex > 1 && row[columnIndex - 2] === projectIndex) continue;
+        if (rowIndex > 0
+          && projectOrder[(rowIndex - 1) * cardsPerRow + columnIndex] === projectIndex) continue;
+
+        const diagonalLeft = columnIndex > 0
+          ? projectOrder[(rowIndex - 1) * cardsPerRow + columnIndex - 1]
+          : -1;
+        const diagonalRight = columnIndex < cardsPerRow - 1
+          ? projectOrder[(rowIndex - 1) * cardsPerRow + columnIndex + 1]
+          : -1;
+        if (rowIndex > 0
+          && (diagonalLeft === projectIndex || diagonalRight === projectIndex)) continue;
+
+        row[columnIndex] = projectIndex;
+        remaining[projectIndex] -= 1;
+        if (fillColumn(columnIndex + 1)) return true;
+        remaining[projectIndex] += 1;
+        row[columnIndex] = undefined;
+      }
+      return false;
+    }
+
+    if (!fillColumn(0)) {
+      const fallbackRemaining = otherProjects.map((project, projectIndex) =>
+        baseCount + (projectIndex < remainder ? 1 : 0));
+      row.fill(undefined);
+      for (let columnIndex = 0; columnIndex < cardsPerRow; columnIndex += 1) {
+        const aboveIndex = rowIndex > 0
+          ? projectOrder[(rowIndex - 1) * cardsPerRow + columnIndex]
+          : -1;
+        const candidates = [0, 1, 2].filter((projectIndex) =>
+          fallbackRemaining[projectIndex] > 0
+          && row[columnIndex - 1] !== projectIndex
+          && row[columnIndex - 2] !== projectIndex
+          && aboveIndex !== projectIndex);
+        const projectIndex = candidates.length
+          ? candidates[columnIndex % candidates.length]
+          : fallbackRemaining.findIndex((count) => count > 0);
+        row[columnIndex] = projectIndex;
+        fallbackRemaining[projectIndex] -= 1;
+      }
+    }
+    projectOrder.push(...row);
+  }
+
   if (otherProjectsOrbit.childElementCount !== cardCount) {
     activeOtherProjectCard = null;
     otherProjectsCaption.hidden = true;
@@ -510,13 +583,12 @@ function renderOtherProjects() {
     for (let cardIndex = 0; cardIndex < cardCount; cardIndex += 1) {
       const card = document.createElement('button');
       const face = document.createElement('span');
-      const project = otherProjects[cardIndex % otherProjects.length];
-      const projectTitle = translations[currentLang][project.id === 'titulo'
-        ? 'animation_project_title'
-        : 'other_project_title'];
+      const projectIndex = projectOrder[cardIndex];
+      const project = otherProjects[projectIndex];
+      const projectTitle = translations[currentLang][project.titleKey];
       card.type = 'button';
       card.className = 'other-project-card';
-      card.dataset.projectIndex = String(cardIndex % otherProjects.length);
+      card.dataset.projectIndex = String(projectIndex);
       card.setAttribute('aria-label', projectTitle);
       face.className = 'other-project-card-face';
       face.setAttribute('aria-hidden', 'true');
@@ -629,25 +701,28 @@ function startOtherProjectOrbit() {
 function openOtherProject(trigger) {
   const project = otherProjects[Number(trigger.dataset.projectIndex)];
   const isAnimation = project.id === 'titulo';
+  const isSub = project.id === 'sub';
   hideOtherProjectsCaption();
+  backToProjectsButton.hidden = false;
+  activeOtherProjectId = project.id;
   detailReturnView = document.getElementById('view-outros-projetos');
   detailReturnFocus = trigger;
-  detailTitle.textContent = translations[currentLang][isAnimation
-    ? 'animation_project_title'
-    : 'other_project_title'];
-  detailYear.textContent = '';
-  detailYear.hidden = true;
+  detailTitle.textContent = translations[currentLang][project.titleKey];
+  detailYear.textContent = isSub
+    ? (currentLang === 'pt' ? projectsData.sub.yearPt : projectsData.sub.yearEn)
+    : '';
+  detailYear.hidden = !isSub;
   detailTag.textContent = isAnimation
-    ? `${translations[currentLang].animation_project_type} · 2026`
-    : translations[currentLang].other_project_subtitle;
-  subProjectDetails.hidden = true;
+    ? `${translations[currentLang][project.typeKey]} · ${project.year}`
+    : translations[currentLang][project.typeKey];
+  subProjectDetails.hidden = !isSub;
   detailText.hidden = true;
-  otherProjectDetail.hidden = isAnimation;
-  otherProjectMeta.hidden = isAnimation;
+  otherProjectDetail.hidden = isAnimation || isSub;
+  otherProjectMeta.hidden = isAnimation || isSub;
   document.getElementById('animation-project-details').hidden = !isAnimation;
   document.getElementById('animation-project-meta').hidden = !isAnimation;
-  detailContent.classList.add('is-other-project');
-  projectDetailView.classList.add('is-other-project');
+  detailContent.classList.toggle('is-other-project', !isSub);
+  projectDetailView.classList.toggle('is-other-project', !isSub);
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   projectDetailView.classList.add('active');
   detailTitle.focus({ preventScroll: true });
@@ -658,6 +733,8 @@ function openOtherProject(trigger) {
       video.preload = 'metadata';
       video.load();
     }
+  } else if (isSub) {
+    loadSubProjectMedia();
   } else {
     renderPhotoOrbit();
   }
@@ -785,7 +862,7 @@ function updateProjectDetail() {
 }
 
 function loadSubProjectMedia() {
-  if (currentProjectKey !== 'sub' || !projectDetailView.classList.contains('active')) return;
+  if (subProjectDetails.hidden || !projectDetailView.classList.contains('active')) return;
 
   subProjectDetails.querySelectorAll('audio, video').forEach((media) => {
     if (media.preload === 'none') {
@@ -797,6 +874,7 @@ function loadSubProjectMedia() {
 
 if (openDetailButton && projectDetailView) {
   openDetailButton.addEventListener('click', () => {
+    activeOtherProjectId = null;
     updateProjectDetail();
     document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
     projectDetailView.classList.add('active');
@@ -808,7 +886,7 @@ if (openDetailButton && projectDetailView) {
 if (backToProjectsButton && projectDetailView) {
   backToProjectsButton.addEventListener('click', () => {
     projectDetailView.classList.remove('active');
-    const returnView = detailReturnView || document.getElementById('view-projetos');
+    const returnView = detailReturnView || document.getElementById('view-willl');
     returnView.classList.add('active');
     (detailReturnFocus || openDetailButton).focus();
     if (returnView === otherProjectsView) startOtherProjectOrbit();
@@ -898,18 +976,24 @@ function setLanguage(language) {
   updateOtherProjectCardTitles();
   setProject(currentProjectKey);
   if (projectDetailView.classList.contains('active')) {
-    if (otherProjectDetail.hidden) {
-      updateProjectDetail();
-    } else {
-      const isAnimation = !document.getElementById('animation-project-details').hidden;
-      detailTitle.textContent = translations[currentLang][isAnimation
-        ? 'animation_project_title'
-        : 'other_project_title'];
+    if (activeOtherProjectId !== null) {
+      const project = otherProjects.find((item) => item.id === activeOtherProjectId);
+      if (!project) {
+        console.error(`Não existe uma obra ativa para "${activeOtherProjectId}".`);
+        return;
+      }
+      const isSub = project.id === 'sub';
+      const isAnimation = project.id === 'titulo';
+      detailTitle.textContent = translations[currentLang][project.titleKey];
       detailTag.textContent = isAnimation
-        ? `${translations[currentLang].animation_project_type} · 2026`
-        : translations[currentLang].other_project_subtitle;
-      detailYear.textContent = '';
-      detailYear.hidden = true;
+        ? `${translations[currentLang][project.typeKey]} · ${project.year}`
+        : translations[currentLang][project.typeKey];
+      detailYear.textContent = isSub
+        ? (currentLang === 'pt' ? projectsData.sub.yearPt : projectsData.sub.yearEn)
+        : '';
+      detailYear.hidden = !isSub;
+    } else {
+      updateProjectDetail();
     }
   }
 }
@@ -919,6 +1003,9 @@ document.querySelectorAll('.lang-btn').forEach((button) => {
 });
 
 applyTranslations();
+if (otherProjectsView.classList.contains('active')) {
+  renderOtherProjects();
+}
 window.addEventListener('resize', () => {
   if (
     document.getElementById('view-outros-projetos').classList.contains('active')

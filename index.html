@@ -20,11 +20,11 @@
       <button class="lang-btn" data-lang="en">EN</button>
     </div>
     <nav class="top-nav" aria-label="Secções principais" data-i18n-aria-label="nav_label">
-      <button class="nav-item active" data-view="projetos">
-        <span data-i18n="nav_projects">Obras</span>
+      <button class="nav-item active" data-view="outros-projetos">
+        <span data-i18n="nav_other_projects">Todas as Obras</span>
       </button>
-      <button class="nav-item" data-view="outros-projetos">
-        <span data-i18n="nav_other_projects">Outras Obras</span>
+      <button class="nav-item" data-view="willl">
+        <span data-i18n="nav_projects">WILLL</span>
       </button>
       <button class="nav-item" data-view="sobre">
         <span data-i18n="nav_about">Sobre</span>
@@ -46,15 +46,15 @@
 
     <!-- Área central -->
     <main class="stage">
-      <!-- Obras -->
-      <section class="view active" id="view-projetos">
+      <section class="view other-projects-view active" id="view-outros-projetos" aria-label="Todas as obras" data-i18n-aria-label="other_projects_label">
+        <div class="other-projects-orbit" id="other-projects-orbit"></div>
+        <div class="other-projects-caption" id="other-projects-caption" aria-live="polite" aria-atomic="true" hidden>
+          <h2 class="other-projects-caption-title" id="other-projects-caption-title"></h2>
+          <p class="other-projects-caption-meta" id="other-projects-caption-meta"></p>
+        </div>
+      </section>
+      <section class="view" id="view-willl">
         <div class="projects-split" id="projects-split">
-          <div class="scroll-hint" aria-hidden="true">
-            <div class="scroll-hint-motion">
-              <span data-i18n="scroll_hint">scroll para rodar</span>
-              <span class="scroll-hint-arrow">↓</span>
-            </div>
-          </div>
           <article class="featured-project">
             <div class="project-media-frame">
               <model-viewer
@@ -80,42 +80,9 @@
               <p class="project-year" id="active-year">(2026)</p>
               <h1 class="project-title" id="active-title">sub.consciente</h1>
               <p class="project-summary" id="active-summary">instalação multimédia</p>
-              <button class="ver-projeto-btn" id="open-detail">
-                <span data-i18n="see_project">ver obra</span>
-                <span aria-hidden="true">→</span>
-              </button>
             </div>
           </article>
 
-          <aside class="side-project-card" id="side-project-card" aria-hidden="true">
-            <div class="side-mini-media">
-              <model-viewer
-                id="side-project-model"
-                src="assets/sub-consciente.glb"
-                alt=""
-                auto-rotate
-                disable-zoom
-                interaction-prompt="none"
-                loading="lazy"
-                aria-hidden="true"
-                tabindex="-1"
-                hidden
-              ></model-viewer>
-              <img
-                id="side-project-img"
-                src="assets/willl-logo.png"
-                alt="WILLL"
-                aria-hidden="true"
-              />
-            </div>
-          </aside>
-        </div>
-      </section>
-      <section class="view other-projects-view" id="view-outros-projetos" aria-label="Outras obras" data-i18n-aria-label="other_projects_label">
-        <div class="other-projects-orbit" id="other-projects-orbit"></div>
-        <div class="other-projects-caption" id="other-projects-caption" aria-live="polite" aria-atomic="true" hidden>
-          <h2 class="other-projects-caption-title" id="other-projects-caption-title"></h2>
-          <p class="other-projects-caption-meta" id="other-projects-caption-meta"></p>
         </div>
       </section>
       <section class="view about-view" id="view-sobre" aria-label="Sobre" data-i18n-aria-label="nav_about">
@@ -269,7 +236,7 @@
               aria-label="Vídeo da obra isto não tem título."
               data-i18n-aria-label="animation_video_label"
             >
-              <source src="https://pub-e506e65a4f8e4d718afdfedf445b5f3f.r2.dev/isto%20n%C3%A3o%20tem%20t%C3%ADtulo%20vf.mp4" type="video/mp4" />
+              <source src="https://pub-e506e65a4f8e4d718afdfedf445b5f3f.r2.dev/isto%20n%C3%A3o%20tem%20t%C3%ADtulo.mp4" type="video/mp4" />
               <span data-i18n="video_fallback">O teu navegador não suporta a reprodução de vídeo.</span>
             </video>
             <div class="detail-description">
