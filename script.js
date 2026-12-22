@@ -4,12 +4,12 @@ const translations = {
     nav_label: 'Secções principais',
     nav_projects: 'WILLL',
     nav_about: 'Sobre',
-    nav_contact: 'Contacto/Imprensa',
+    nav_contact: 'Imprensa',
     nav_other_projects: 'Todas as Obras',
     contact_press: 'Imprensa',
     press_kicker: 'Arquivo / Registos',
     press_articles_label: 'Artigos de imprensa',
-    press_archive_label: 'Arquivo',
+    press_archive_label: 'Imprensa',
     press_archive_order: 'Mais recentes primeiro',
     press_copy: 'Cópia',
     contact_email_label: 'Contacto direto',
@@ -99,12 +99,12 @@ const translations = {
     nav_label: 'Main sections',
     nav_projects: 'WILLL',
     nav_about: 'About',
-    nav_contact: 'Contact/Press',
+    nav_contact: 'Press',
     nav_other_projects: 'All Works',
     contact_press: 'Press',
     press_kicker: 'Archive / Records',
     press_articles_label: 'Press articles',
-    press_archive_label: 'Archive',
+    press_archive_label: 'Press',
     press_archive_order: 'Newest first',
     press_copy: 'Copy',
     contact_email_label: 'Direct contact',
@@ -266,7 +266,19 @@ const projectsData = {
 let currentLang = 'pt';
 let currentProjectKey = 'willl';
 
+function stopAllMedia() {
+  document.querySelectorAll('video, audio').forEach((media) => {
+    media.pause();
+    try {
+      media.currentTime = 0;
+    } catch {
+      // Current time is not available until metadata loads.
+    }
+  });
+}
+
 function activateView(viewName) {
+  stopAllMedia();
   const targetView = document.getElementById(`view-${viewName}`);
   if (!targetView) {
     console.error(`Não existe uma secção para "${viewName}".`);
@@ -885,6 +897,7 @@ if (openDetailButton && projectDetailView) {
 
 if (backToProjectsButton && projectDetailView) {
   backToProjectsButton.addEventListener('click', () => {
+    stopAllMedia();
     projectDetailView.classList.remove('active');
     const returnView = detailReturnView || document.getElementById('view-willl');
     returnView.classList.add('active');

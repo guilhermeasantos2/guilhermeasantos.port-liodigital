@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WILLL — Guilherme A. Santos</title>
+  <title>Guilherme A. Santos</title>
+  <link rel="icon" type="image/png" href="assets/site-logo.png" />
+  <link rel="apple-touch-icon" href="assets/site-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -30,7 +32,7 @@
         <span data-i18n="nav_about">Sobre</span>
       </button>
       <button class="nav-item" data-view="contacto">
-        <span data-i18n="nav_contact">Contacto</span>
+        <span data-i18n="nav_contact">Imprensa</span>
       </button>
     </nav>
   </header>
@@ -97,18 +99,18 @@
             <p data-i18n="about_visuals">Nas artes visuais, a sua produção caracteriza-se por uma exploração constante da identidade, existência e da intuição - "sub.consciente" (2026). Já na música (WILLL), o seu trabalho assume uma abordagem mais livre e pessoal, funcionando como um espaço de expressão emocional. Já atuou em diversos palcos - Feira de São Mateus (Viseu), Sons à Solta (Parque Aquilino Ribeiro), Semana das Artes (Escola Secundária Alves Martins), entre outros.</p>
             <p data-i18n="about_education">O artista concluiu o ensino obrigatório na Escola Secundária Alves Martins, onde ingressou no curso de Artes Visuais. Atualmente, frequenta a licenciatura de Arte Multimédia na Faculdade de Belas-Artes de Lisboa.</p>
           </div>
+          <div class="contact-email-block about-contact">
+            <span class="contact-email-label" data-i18n="contact_email_label">Contacto direto</span>
+            <a class="contact-email" href="mailto:guilhermeeaass@gmail.com">guilhermeeaass@gmail.com</a>
+          </div>
           <p class="about-copyright" data-i18n="about_copyright">© 2026 Guilherme A. Santos</p>
         </div>
       </section>
       <section class="view contact-view" id="view-contacto" aria-label="Contacto" data-i18n-aria-label="nav_contact">
         <div class="contact-layout">
-          <div class="contact-heading">
-            <p class="contact-kicker" data-i18n="press_kicker">Arquivo / Registos</p>
-            <h1 class="contact-title" data-i18n="contact_press">Imprensa</h1>
-          </div>
           <div class="contact-details">
             <div class="press-archive-heading">
-              <span data-i18n="press_archive_label">Arquivo</span>
+              <span data-i18n="press_archive_label">Imprensa</span>
               <span class="press-archive-order" data-i18n="press_archive_order">Mais recentes primeiro</span>
             </div>
             <div class="press-articles" id="press-articles" role="region" aria-label="Artigos de imprensa" data-i18n-aria-label="press_articles_label">
@@ -168,10 +170,6 @@
                   <p class="press-article-title" data-i18n="press_viseunow_title">Aluno da Escola Secundária Alves Martins em Viseu apresenta instalação artística sobre o subconsciente</p>
                 </div>
               </article>
-            </div>
-            <div class="contact-email-block">
-              <span class="contact-email-label" data-i18n="contact_email_label">Contacto direto</span>
-              <a class="contact-email" href="mailto:guilhermeeaass@gmail.com">guilhermeeaass@gmail.com</a>
             </div>
           </div>
         </div>
@@ -256,24 +254,26 @@
             <p class="animation-project-context" data-i18n="animation_project_context">Realizada para a UC de Computação Multimédia, lecionada por André Sier e Miguel Soares, FBAUL 2026-27</p>
           </aside>
           <div class="sub-project-details" id="sub-project-details" hidden>
-            <video
-              class="detail-video"
-              controls
-              preload="none"
-              playsinline
-              aria-label="Vídeo da obra sub.consciente"
-              data-i18n-aria-label="video_label"
-            >
-              <source src="assets/sub-consciente-video.mp4" type="video/mp4" />
-              <span data-i18n="video_fallback">O teu navegador não suporta a reprodução de vídeo.</span>
-            </video>
-            <div class="detail-facts">
-              <p><strong data-i18n="detail_author">Autoria</strong> <span data-i18n="detail_author_name">Guilherme A. Santos</span></p>
-              <div class="detail-facts-row">
-                <p><strong data-i18n="detail_date">Data</strong> <span data-i18n="detail_date_value">25-29 de maio, das 8:30h às 17:30h</span></p>
-                <p><strong data-i18n="detail_location">Local</strong> <span data-i18n="detail_location_value">Auditório da ESAM, Viseu</span></p>
+            <div class="sub-media-layout">
+              <video
+                class="detail-video"
+                controls
+                preload="none"
+                playsinline
+                aria-label="Vídeo da obra sub.consciente"
+                data-i18n-aria-label="video_label"
+              >
+                <source src="assets/sub-consciente-video.mp4" type="video/mp4" />
+                <span data-i18n="video_fallback">O teu navegador não suporta a reprodução de vídeo.</span>
+              </video>
+              <div class="detail-facts">
+                <p><strong data-i18n="detail_author">Autoria</strong> <span data-i18n="detail_author_name">Guilherme A. Santos</span></p>
+                <div class="detail-facts-row">
+                  <p><strong data-i18n="detail_date">Data</strong> <span data-i18n="detail_date_value">25-29 de maio, das 8:30h às 17:30h</span></p>
+                  <p><strong data-i18n="detail_location">Local</strong> <span data-i18n="detail_location_value">Auditório da ESAM, Viseu</span></p>
+                </div>
+                <p><strong data-i18n="detail_materials">Materiais</strong> <span data-i18n="detail_materials_value">Estrutura de madeira quadrada (2,5 m), tecido polyester, audiovisuais</span></p>
               </div>
-              <p><strong data-i18n="detail_materials">Materiais</strong> <span data-i18n="detail_materials_value">Estrutura de madeira quadrada (2,5 m), tecido polyester, audiovisuais</span></p>
             </div>
             <figure class="detail-audio">
               <audio controls preload="none">
@@ -282,7 +282,6 @@
               </audio>
               <figcaption data-i18n="detail_sound">Som da Instalação</figcaption>
             </figure>
-            <h2 class="detail-section-title" data-i18n="detail_description">Descrição</h2>
             <div class="detail-description">
               <p data-i18n="detail_description_1">Este objeto artístico, concebido como uma instalação, parte da exploração do subconsciente como espaço criador, anterior a qualquer consciência direta.</p>
               <p data-i18n="detail_description_2">Na estrutura, é projetada uma videoarte que surge como representação visual de pensamentos não racionais através de formas não definidas, fragmentadas e granuladas, durante um processo criativo intuitivo.</p>
